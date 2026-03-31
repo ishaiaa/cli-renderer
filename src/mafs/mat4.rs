@@ -1,0 +1,145 @@
+use std::ops::Mul;
+
+use crate::mafs::{Vec3, Vec4};
+
+#[derive(Debug, Copy, Clone, PartialEq)]
+pub struct Mat4 {
+    pub m: [[f32; 4]; 4],
+}
+
+impl Mat4 {
+    pub fn identity() -> Self {
+        Self {
+            m: [
+                [1.0, 0.0, 0.0, 0.0],
+                [0.0, 1.0, 0.0, 0.0],
+                [0.0, 0.0, 1.0, 0.0],
+                [0.0, 0.0, 0.0, 1.0],
+            ]
+        }
+    }
+
+    pub fn translation(x: f32, y: f32, z: f32) -> Self {
+        let mut m = Self::identity();
+        m.m[0][3] = x;
+        m.m[1][3] = y;
+        m.m[2][3] = z;
+        m
+    }
+
+    pub fn scale(x: f32, y: f32, z: f32) -> Self {
+        let mut m = Self::identity();
+        m.m[0][0] = x;
+        m.m[1][1] = y;
+        m.m[2][2] = z;
+        m
+    }
+
+    pub fn rotation_x(angle: f32) -> Self {
+        let (s, c) = angle.sin_cos();
+    
+        Mat4 {
+            m: [
+                [1.0, 0.0, 0.0, 0.0],
+                [0.0,  c,   -s,  0.0],
+                [0.0,  s,    c,  0.0],
+                [0.0, 0.0, 0.0, 1.0],
+            ],
+        }
+    }
+
+    pub fn rotation_y(angle: f32) -> Self {
+        let (s, c) = angle.sin_cos();
+    
+        Mat4 {
+            m: [
+                [ c, 0.0,  s, 0.0],
+                [0.0, 1.0, 0.0, 0.0],
+                [-s, 0.0,  c, 0.0],
+                [0.0, 0.0, 0.0, 1.0],
+            ],
+        }
+    }
+
+    pub fn rotation_z(angle: f32) -> Self {
+        let (s, c) = angle.sin_cos();
+    
+        Mat4 {
+            m: [
+                [ c,  -s, 0.0, 0.0],
+                [ s,   c, 0.0, 0.0],
+                [0.0, 0.0, 1.0, 0.0],
+                [0.0, 0.0, 0.0, 1.0],
+            ],
+        }
+    }
+
+    pub fn perspective(fov_y: f32, aspect: f32, near: f32, far: f32) -> Self {
+        let f = 1.0 / (fov_y / 2.0).tan();
+    
+        Mat4 {
+            m: [
+                [f / aspect, 0.0, 0.0, 0.0],
+                [0.0, f, 0.0, 0.0],
+                [0.0, 0.0, (far + near) / (near - far), (2.0 * far * near) / (near - far)],
+                [0.0, 0.0, -1.0, 0.0],
+            ],
+        }
+    }
+
+    pub fn look_at(eye: Vec3, target: Vec3, up: Vec3) -> Self {
+        let z = (eye - target).normalize(); // forward
+        let x = up.cross(z).normalize();    // right
+        let y = z.cross(x);                 // corrected up
+    
+        Mat4 {
+            m: [
+                [x.x, x.y, x.z, -x.dot(eye)],
+                [y.x, y.y, y.z, -y.dot(eye)],
+                [z.x, z.y, z.z, -z.dot(eye)],
+                [0.0, 0.0, 0.0, 1.0],
+            ],
+        }
+    }
+
+    fn mul_vec4(&self, v: Vec4) -> Vec4 {
+        let x = self.m[0][0]*v.x + self.m[0][1]*v.y + self.m[0][2]*v.z + self.m[0][3]*v.w;
+        let y = self.m[1][0]*v.x + self.m[1][1]*v.y + self.m[1][2]*v.z + self.m[1][3]*v.w;
+        let z = self.m[2][0]*v.x + self.m[2][1]*v.y + self.m[2][2]*v.z + self.m[2][3]*v.w;
+        let w = self.m[3][0]*v.x + self.m[3][1]*v.y + self.m[3][2]*v.z + self.m[3][3]*v.w;
+
+        Vec4::new(x, y, z, w)
+    }
+
+    fn mul_mat4(self, rhs: Mat4) -> Mat4 {
+        let mut result = [[0.0; 4]; 4];
+
+        for row in 0..4 {
+            for col in 0..4 {
+                result[row][col] =
+                    self.m[row][0] * rhs.m[0][col] +
+                    self.m[row][1] * rhs.m[1][col] +
+                    self.m[row][2] * rhs.m[2][col] +
+                    self.m[row][3] * rhs.m[3][col];
+            }
+        }
+
+        Mat4 { m: result }
+    }
+}
+
+impl Mul<Vec4> for Mat4 {
+    type Output = Vec4;
+
+    fn mul(self, v: Vec4) -> Vec4 {
+        self.mul_vec4(v)
+    }
+}
+
+impl Mul for Mat4 {
+    type Output = Mat4;
+
+    fn mul(self, rhs: Mat4) -> Mat4 {
+        self.mul_mat4(rhs)
+    }
+}
