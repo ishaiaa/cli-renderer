@@ -1,7 +1,8 @@
-use crossterm::style::{Color, Stylize};
 use std::collections::VecDeque;
 
 use crate::engine::display::Display;
+
+use crate::engine::Color;
 
 #[derive(Clone, Copy)]
 pub enum LogType {
@@ -80,16 +81,16 @@ impl Debug {
 
     fn log_color(log_type: LogType) -> Color {
         match log_type {
-            LogType::Log => Color::White,
-            LogType::Warn => Color::Yellow,
-            LogType::Error => Color::Red,
-            LogType::SUccess => Color::Green,
+            LogType::Log => Color::rgb(255, 255, 255),
+            LogType::Warn => Color::rgb(255, 255, 0),
+            LogType::Error => Color::rgb(255, 0, 0),
+            LogType::SUccess => Color::rgb(0, 255, 0),
         }
     }
 
     pub fn render_logs_overlay(&mut self, display: &mut Display) {
-        display.set_area_bg(0, 0, display.width, display.height, Color::Black);
-        display.set_area_fg(0, 0, display.width, display.height, Color::White);
+        display.set_area_bg(0, 0, display.width, display.height, Color::rgb(0, 0, 0));
+        display.set_area_fg(0, 0, display.width, display.height, Color::rgb(255, 255, 255));
         display.set_area_char(0, 0, display.width, display.height, ' ');
 
         let mut visual_lines = Vec::new();
@@ -115,15 +116,15 @@ impl Debug {
     }
 
     pub fn draw_debug(&mut self, lines: &[&str], display: &mut Display) {
-        display.set_area_bg(0, display.height - 1, display.width, 1, Color::DarkGrey);
+        display.set_area_bg(0, display.height - 1, display.width, 1, Color::rgb(80, 80, 80));
 
-        display.set_area_fg(0, display.height - 1, display.width, 1, Color::DarkGrey);
+        display.set_area_fg(0, display.height - 1, display.width, 1, Color::rgb(80, 80, 80));
 
         let mut position: (usize, usize) = (0, display.height - 1);
 
         for s in lines.iter() {
             position =
-                display.insert_raw_str_fg(&format!("{s} |"), position.0, position.1, Color::White);
+                display.insert_raw_str_fg(&format!("{s} |"), position.0, position.1, Color::rgb(255, 255, 255));
 
             position.0 += 1;
         }

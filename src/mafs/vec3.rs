@@ -73,6 +73,10 @@ impl Vec3 {
         }
         self / len
     }
+
+    pub fn abs(self) -> Vec3 {
+        Vec3::new(self.x.abs(), self.y.abs(), self.z.abs())
+    }
 }
 
 // v1 + v2

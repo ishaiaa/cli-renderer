@@ -6,6 +6,7 @@ pub mod screen_tester;
 pub mod render3d;
 pub mod scene3d;
 pub mod wrap3d;
+mod color;
 
 pub use debug::Debug;
 pub use display::Display;
@@ -15,12 +16,12 @@ pub use screen_tester::ScreenTester;
 pub use render3d::Render3D;
 pub use scene3d::Scene3D;
 pub use wrap3d::Wrap3D;
+pub use color::Color;
 
 use std::time::{Duration, Instant};
 
 use crossterm::{
     event::{self, Event, KeyCode, KeyEvent, KeyModifiers},
-    style::{Color, Stylize},
 };
 
 pub trait GameObject {

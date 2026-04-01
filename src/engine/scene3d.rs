@@ -4,7 +4,7 @@ use crate::{
         GameObject, 
         Render3D, 
         render3d::{
-            self, Camera, Material, Model, Object3D, shader::DirectionalLight
+            self, Camera, Material, Model, Object3D, shader::{DirectionalLight, Sampler2D, builtin::{basic_vertex::BasicVertexShader, textured_fragment::TexturedFragmentShader}}
         }
     }, 
     mafs::Vec3
@@ -26,12 +26,14 @@ impl Scene3D {
                 color: Vec3::new(1.0, 1.0, 1.0),
                 intensity: 1.0,
             },
-            camera: Camera::new(Vec3::new(0.0, 0.0, -10.0)),
+            camera: Camera::new(Vec3::new(40.0, 2.0, 5.0)),
             renderer: Render3D::new()
         }
     }
 
     pub fn start(&mut self, _display: &mut Display) {
+        self.camera.yaw = 220.0;
+
         self.objects.push(
             Object3D::new(
                 Model::new(Render3D::load_obj("assets/bear.obj")),
@@ -56,10 +58,24 @@ impl Scene3D {
             )
         );
 
+        self.objects.push(
+            Object3D::new(
+                Model::new(Render3D::load_obj("assets/cube.obj")),
+                Vec3::new(-60.0, 0.0, 0.0),
+                Material::new(Box::new(BasicVertexShader), Box::new(TexturedFragmentShader))
+            )
+        );
+
+        self.objects[3].material.textures.push(Sampler2D::from_tga("assets/dirt.tga").unwrap());
+
         self.objects[0].scale = Vec3::new(0.3, 0.3, 0.3);
+        self.objects[3].scale = Vec3::new(3.0, 3.0, 3.0);
     }
 
     pub fn update(&mut self, dt: f32, input_events: &super::InputState, display: &mut Display) {
+
+        self.objects[3].rotation.y += dt * 30.0;
+
         // move camera with arrow keys (yaw/pitch)
         if input_events.is_key_down(crossterm::event::KeyCode::Up) {
             self.camera.pitch += dt * 50.0;

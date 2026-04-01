@@ -1,0 +1,109 @@
+use std::fs::File;
+use std::io::{self, Read};
+
+use crate::mafs::{Vec2, Vec4};
+
+#[derive(Debug, Clone)]
+pub struct Sampler2D {
+    pub data: Vec<Vec4>,
+    pub width: usize,
+    pub height: usize,
+}
+
+impl Sampler2D {
+    pub fn from_tga(path: &str) -> io::Result<Self> {
+        let mut file = File::open(path)?;
+    
+        // Read header
+        let mut header = [0u8; 18];
+        file.read_exact(&mut header)?;
+    
+        let id_length = header[0];
+        let image_type = header[2];
+        let width = u16::from_le_bytes([header[12], header[13]]);
+        let height = u16::from_le_bytes([header[14], header[15]]);
+        let bpp = header[16];
+        let descriptor = header[17];
+    
+        // Validate
+        if image_type != 2 {
+            panic!("Only uncompressed TGA supported");
+        }
+        if bpp != 32 {
+            panic!("Only 32-bit TGA supported");
+        }
+    
+        // // Skip ID field if present
+        // if id_length > 0 {
+        //     file.seek(SeekFrom::Current(id_length as i64))?;
+        // }
+    
+        let pixel_count = (width as usize) * (height as usize);
+        let mut raw = vec![0u8; pixel_count * 4];
+        file.read_exact(&mut raw)?;
+    
+        let mut data = vec![Vec4::zero(); pixel_count];
+    
+        // Convert BGRA -> RGBA
+        for i in 0..pixel_count {
+            let b = raw[i * 4 + 0];
+            let g = raw[i * 4 + 1];
+            let r = raw[i * 4 + 2];
+            let a = raw[i * 4 + 3];
+    
+            data[i] = Vec4::new(
+                r as f32 / 255.0,
+                g as f32 / 255.0,
+                b as f32 / 255.0,
+                a as f32 / 255.0,
+            );
+        }
+    
+        // // Handle vertical flip (if origin is bottom-left)
+        // let origin_top = (descriptor & 0x20) != 0;
+    
+        // if !origin_top {
+        //     let row_size = width as usize * 4;
+        //     let mut flipped = vec![0u8; data.len()];
+    
+        //     for y in 0..height as usize {
+        //         let src = y * row_size;
+        //         let dst = (height as usize - 1 - y) * row_size;
+    
+        //         flipped[dst..dst + row_size]
+        //             .copy_from_slice(&data[src..src + row_size]);
+        //     }
+    
+        //     data = flipped;
+        // }
+    
+        Ok(Sampler2D { 
+            data, 
+            width: width as usize, 
+            height: height as usize 
+        })
+    }
+
+    pub fn uv_to_pixel(&self, uv: Vec2) -> Vec2 {
+        let x = (uv.x * (self.width-1) as f32) as usize;
+        let y = (uv.y * (self.height-1) as f32) as usize;
+        Vec2::new(x as f32, y as f32)
+    }
+
+    pub fn pixel_to_uv(&self, pixel: Vec2) -> Vec2 {
+        let x = pixel.x / (self.width-1) as f32;
+        let y = pixel.y / (self.height-1) as f32;
+        Vec2::new(x, y)
+    }
+
+    pub fn uv(&self, uv: Vec2) -> Vec4 {
+        let coords = self.uv_to_pixel(uv);
+        self.xy(coords)
+    }
+
+    pub fn xy(&self, pos: Vec2) -> Vec4 {
+        let x = pos.x as usize;
+        let y = pos.y as usize;
+        self.data[y * self.width + x]
+    }
+}

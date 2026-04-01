@@ -1,15 +1,17 @@
-use crossterm::{
-    style::{Color, Stylize},
-    terminal,
-};
 use std::io::{Write, stdout};
 
 use crossterm::{
+    terminal,
     cursor::{Hide, MoveTo, Show},
-    event::{self, DisableMouseCapture, EnableMouseCapture, Event, KeyCode, KeyModifiers, KeyboardEnhancementFlags},
+    event::{
+        self, DisableMouseCapture, EnableMouseCapture, Event, KeyCode, KeyModifiers,
+        KeyboardEnhancementFlags,
+    },
     execute,
     terminal::{EnterAlternateScreen, LeaveAlternateScreen, disable_raw_mode, enable_raw_mode},
 };
+
+use crate::engine::Color;
 
 #[derive(Clone)]
 pub struct PixelChar {
@@ -21,8 +23,9 @@ pub struct PixelChar {
 pub struct Display {
     pub width: usize,
     pub height: usize,
-    stdout: std::io::Stdout,
     grid: Vec<Vec<PixelChar>>,
+    dirty: Vec<Vec<bool>>, // NEW
+    stdout: std::io::Stdout,
 }
 
 impl Drop for Display {
@@ -41,16 +44,13 @@ impl Display {
             width: width,
             height: height,
             stdout: stdout(),
+            dirty: vec![vec![true; width]; height],
             grid: vec![
                 vec![
                     PixelChar {
                         character: ' ',
-                        foreground: Color::Rgb {
-                            r: 255,
-                            g: 255,
-                            b: 255
-                        },
-                        background: Color::Rgb { r: 0, g: 0, b: 0 },
+                        foreground: Color::rgb(255,255,255),
+                        background: Color::rgb(0,0,0)
                     };
                     width
                 ];
@@ -62,9 +62,9 @@ impl Display {
     pub fn init(&mut self) -> std::io::Result<()> {
         enable_raw_mode()?;
         execute!(
-            self.stdout, 
-            EnterAlternateScreen, 
-            Hide, 
+            self.stdout,
+            EnterAlternateScreen,
+            Hide,
             EnableMouseCapture,
             crossterm::event::PushKeyboardEnhancementFlags(
                 KeyboardEnhancementFlags::REPORT_EVENT_TYPES
@@ -74,21 +74,21 @@ impl Display {
         Ok(())
     }
 
-    pub fn draw_frame(&mut self) -> std::io::Result<()> {
-        execute!(self.stdout, MoveTo(0, 0))?;
-        let frame = self.get_frame();
-        write!(self.stdout, "{frame}")?;
-        execute!(self.stdout, MoveTo(0, 0))?;
-        self.stdout.flush()?;
-        Ok(())
-    }
+    // pub fn draw_frame(&mut self) -> std::io::Result<()> {
+    //     execute!(self.stdout, MoveTo(0, 0))?;
+    //     let frame = self.get_frame();
+    //     write!(self.stdout, "{frame}")?;
+    //     execute!(self.stdout, MoveTo(0, 0))?;
+    //     self.stdout.flush()?;
+    //     Ok(())
+    // }
 
     pub fn cleanup(&mut self) -> std::io::Result<()> {
         disable_raw_mode()?;
         execute!(
-            self.stdout, 
-            LeaveAlternateScreen, 
-            Show, 
+            self.stdout,
+            LeaveAlternateScreen,
+            Show,
             DisableMouseCapture,
             crossterm::event::PopKeyboardEnhancementFlags
         )?;
@@ -114,19 +114,19 @@ impl Display {
 
         let template = PixelChar {
             character: ' ',
-            foreground: Color::Rgb {
-                r: 255,
-                g: 255,
-                b: 255,
-            },
-            background: Color::Rgb { r: 00, g: 00, b: 0 },
+            foreground: Color::rgb(255,255,255),
+            background: Color::rgb(0,0,0)
         };
 
-        self.grid
-            .resize(self.height, vec![template.clone(); self.width]);
         for row in self.grid.iter_mut() {
             row.resize(self.width, template.clone());
         }
+
+        self.grid
+            .resize(self.height, vec![template.clone(); self.width]);
+
+        self.dirty = vec![vec![true; self.width]; self.height];
+        
     }
 
     pub fn aspect_ratio(&self, subpixel: bool) -> f32 {
@@ -138,14 +138,17 @@ impl Display {
 
     pub fn set_px_fg(&mut self, x: usize, y: usize, color: Color) {
         self.grid[y][x].foreground = color;
+        self.dirty[y][x] = true;
     }
 
     pub fn set_px_bg(&mut self, x: usize, y: usize, color: Color) {
         self.grid[y][x].background = color;
+        self.dirty[y][x] = true;
     }
 
     pub fn set_px_char(&mut self, x: usize, y: usize, character: char) {
         self.grid[y][x].character = character;
+        self.dirty[y][x] = true;
     }
 
     pub fn set_area_fg(
@@ -203,14 +206,13 @@ impl Display {
     }
 
     pub fn set_subpixel(&mut self, x: usize, y: usize, color: Color) {
-        let real_y = y/2;
+        let real_y = y / 2;
 
         self.set_px_char(x, real_y, '▄');
 
-        if y%2 == 0 {
+        if y % 2 == 0 {
             self.set_px_bg(x, real_y, color);
-        }
-        else {
+        } else {
             self.set_px_fg(x, real_y, color);
         }
     }
@@ -218,21 +220,21 @@ impl Display {
     pub fn screen_to_px(&self, p: (f32, f32)) -> (usize, usize) {
         let x = (p.0 * (self.width as f32 - 1.0)).round() as i32;
         let y = (p.1 * (self.height as f32 - 1.0)).round() as i32;
-    
+
         let x = x.clamp(0, self.width as i32 - 1) as usize;
         let y = y.clamp(0, self.height as i32 - 1) as usize;
-    
+
         (x, y)
     }
 
     pub fn screen_to_subpx(&self, p: (f32, f32)) -> (usize, usize) {
         let x = (p.0 * (self.width as f32 - 1.0)).round() as i32;
         let y = (p.1 * (self.height as f32 - 1.0)).round() as i32;
-    
+
         let x = x.clamp(0, self.width as i32 - 1) as usize;
         let y = y.clamp(0, self.height as i32 - 1) as usize;
-    
-        (x, y*2)
+
+        (x, y * 2)
     }
 
     fn xy_to_index(&self, x: usize, y: usize) -> usize {
@@ -266,6 +268,7 @@ impl Display {
                 continue;
             }
             self.grid[y][x].character = c;
+            self.dirty[y][x] = true;
             last_pos = (x, y);
         }
 
@@ -294,6 +297,8 @@ impl Display {
             }
             self.grid[y][x].character = c;
             self.grid[y][x].foreground = fg_color;
+            self.dirty[y][x] = true;
+
             last_pos = (x, y);
         }
 
@@ -322,6 +327,8 @@ impl Display {
             }
             self.grid[y][x].character = c;
             self.grid[y][x].background = bg_color;
+            self.dirty[y][x] = true;
+
             last_pos = (x, y);
         }
 
@@ -352,166 +359,116 @@ impl Display {
             self.grid[y][x].character = c;
             self.grid[y][x].foreground = fg_color;
             self.grid[y][x].background = bg_color;
+            self.dirty[y][x] = true;
+
             last_pos = (x, y);
         }
 
         last_pos
     }
 
+    fn write_fg(color: &Color, out: &mut String) {
+        use std::fmt::Write;
+        write!(
+            out,
+            "\x1b[38;2;{:03};{:03};{:03}m",
+            color.r, color.g, color.b
+        ).unwrap();
+    }
+
+    fn write_bg(color: &Color, out: &mut String) {
+        use std::fmt::Write;
+        write!(
+            out,
+            "\x1b[48;2;{:03};{:03};{:03}m",
+            color.r, color.g, color.b
+        ).unwrap();
+    }
+
+    pub fn draw_frame(&mut self) -> std::io::Result<()> {
+        execute!(self.stdout, MoveTo(0, 0))?;
     
-fn write_fg(color: &Color, out: &mut String) {
-    match color {
-        Color::Reset => out.push_str("\x1b[39m"),
-        Color::Black => out.push_str("\x1b[30m"),
-        Color::DarkRed => out.push_str("\x1b[31m"),
-        Color::DarkGreen => out.push_str("\x1b[32m"),
-        Color::DarkYellow => out.push_str("\x1b[33m"),
-        Color::DarkBlue => out.push_str("\x1b[34m"),
-        Color::DarkMagenta => out.push_str("\x1b[35m"),
-        Color::DarkCyan => out.push_str("\x1b[36m"),
-        Color::Grey => out.push_str("\x1b[37m"),
-        Color::DarkGrey => out.push_str("\x1b[90m"),
-        Color::Red => out.push_str("\x1b[91m"),
-        Color::Green => out.push_str("\x1b[92m"),
-        Color::Yellow => out.push_str("\x1b[93m"),
-        Color::Blue => out.push_str("\x1b[94m"),
-        Color::Magenta => out.push_str("\x1b[95m"),
-        Color::Cyan => out.push_str("\x1b[96m"),
-        Color::White => out.push_str("\x1b[97m"),
-        Color::Rgb { r, g, b } => {
-            let _ = std::fmt::Write::write_fmt(
-                out,
-                format_args!("\x1b[38;2;{};{};{}m", r, g, b),
-            );
-        }
-        Color::AnsiValue(v) => {
-            let _ = std::fmt::Write::write_fmt(
-                out,
-                format_args!("\x1b[38;5;{}m", v),
-            );
-        }
-    }
-}
-
-fn write_bg(color: &Color, out: &mut String) {
-    match color {
-        Color::Reset => out.push_str("\x1b[49m"),
-        Color::Black => out.push_str("\x1b[40m"),
-        Color::DarkRed => out.push_str("\x1b[41m"),
-        Color::DarkGreen => out.push_str("\x1b[42m"),
-        Color::DarkYellow => out.push_str("\x1b[43m"),
-        Color::DarkBlue => out.push_str("\x1b[44m"),
-        Color::DarkMagenta => out.push_str("\x1b[45m"),
-        Color::DarkCyan => out.push_str("\x1b[46m"),
-        Color::Grey => out.push_str("\x1b[47m"),
-        Color::DarkGrey => out.push_str("\x1b[100m"),
-        Color::Red => out.push_str("\x1b[101m"),
-        Color::Green => out.push_str("\x1b[102m"),
-        Color::Yellow => out.push_str("\x1b[103m"),
-        Color::Blue => out.push_str("\x1b[104m"),
-        Color::Magenta => out.push_str("\x1b[105m"),
-        Color::Cyan => out.push_str("\x1b[106m"),
-        Color::White => out.push_str("\x1b[107m"),
-        Color::Rgb { r, g, b } => {
-            let _ = std::fmt::Write::write_fmt(
-                out,
-                format_args!("\x1b[48;2;{};{};{}m", r, g, b),
-            );
-        }
-        Color::AnsiValue(v) => {
-            let _ = std::fmt::Write::write_fmt(
-                out,
-                format_args!("\x1b[48;5;{}m", v),
-            );
-        }
-    }
-}
-
-pub fn get_frame(&self) -> String {
-    let mut output = String::with_capacity(self.width * self.height * 2);
-
-    let mut current_fg: Option<Color> = None;
-    let mut current_bg: Option<Color> = None;
-
-    for y in 0..self.height {
-        let row = &self.grid[y];
-        let mut x = 0;
-
-        while x < self.width {
-            let cell = &row[x];
-
-            // FIX: compare by value, not reference
-            if current_fg != Some(cell.foreground) {
-                Display::write_fg(&cell.foreground, &mut output);
-                current_fg = Some(cell.foreground);
-            }
-
-            if current_bg != Some(cell.background) {
-                Display::write_bg(&cell.background, &mut output);
-                current_bg = Some(cell.background);
-            }
-
-            // run batching
-            let mut end = x + 1;
-            while end < self.width {
-                let next = &row[end];
-                if next.foreground != cell.foreground
-                    || next.background != cell.background
-                {
-                    break;
+        let mut current_fg: Option<Color> = None;
+        let mut current_bg: Option<Color> = None;
+    
+        for y in 0..self.height {
+            for x in 0..self.width {
+                if !self.dirty[y][x] {
+                    continue;
                 }
-                end += 1;
+    
+                let cell = &self.grid[y][x];
+    
+                if current_fg != Some(cell.foreground) {
+                    write!(
+                        self.stdout,
+                        "\x1b[38;2;{:03};{:03};{:03}m",
+                        cell.foreground.r,
+                        cell.foreground.g,
+                        cell.foreground.b
+                    )?;
+                    current_fg = Some(cell.foreground);
+                }
+    
+                if current_bg != Some(cell.background) {
+                    write!(
+                        self.stdout,
+                        "\x1b[48;2;{:03};{:03};{:03}m",
+                        cell.background.r,
+                        cell.background.g,
+                        cell.background.b
+                    )?;
+                    current_bg = Some(cell.background);
+                }
+    
+                write!(self.stdout, "{}", cell.character)?;
+    
+                // clear dirty flag
+                self.dirty[y][x] = false;
             }
-
-            for i in x..end {
-                output.push(row[i].character);
+    
+            if y < self.height - 1 {
+                write!(self.stdout, "\n\r")?;
             }
-
-            x = end;
         }
-
-        if y < self.height - 1 {
-            output.push('\n');
-            output.push('\r');
-        }
+    
+        write!(self.stdout, "\x1b[0m")?;
+        self.stdout.flush()?;
+    
+        execute!(self.stdout, MoveTo(0, 0))?;
+        Ok(())
     }
 
-    // reset at end (important)
-    output.push_str("\x1b[0m");
+    //     pub fn get_frame(&self) -> String {
+    //         let mut output = String::new();
+    //         for y in 0..self.height {
+    //             for x in 0..self.width {
+    //                 // let test = &self.grid[y][x];
+    //                 // let temp_str = test
+    //                 //     .character
+    //                 //     .to_string()
+    //                 //     .with(test.foreground)
+    //                 //     .on(test.background)
+    //                 //     .to_string();
+    //                 // output.push_str(&temp_str);
 
-    output
-}
+    //                 //better xD
+    //                 let cell = &self.grid[y][x];
+    //                 std::fmt::Write::write_fmt(
+    //                     &mut output,
+    //                     format_args!(
+    //                         "{}",
+    //                         cell.character.with(cell.foreground).on(cell.background)
+    //                     ),
+    //                 )
+    //                 .unwrap();
+    //             }
+    //             if y < self.height - 1 {
+    //                 output.push('\n');
+    //                 output.push('\r');
+    //             }
+    //         }
 
-//     pub fn get_frame(&self) -> String {
-//         let mut output = String::new();
-//         for y in 0..self.height {
-//             for x in 0..self.width {
-//                 // let test = &self.grid[y][x];
-//                 // let temp_str = test
-//                 //     .character
-//                 //     .to_string()
-//                 //     .with(test.foreground)
-//                 //     .on(test.background)
-//                 //     .to_string();
-//                 // output.push_str(&temp_str);
-
-//                 //better xD
-//                 let cell = &self.grid[y][x];
-//                 std::fmt::Write::write_fmt(
-//                     &mut output,
-//                     format_args!(
-//                         "{}",
-//                         cell.character.with(cell.foreground).on(cell.background)
-//                     ),
-//                 )
-//                 .unwrap();
-//             }
-//             if y < self.height - 1 {
-//                 output.push('\n');
-//                 output.push('\r');
-//             }
-//         }
-
-//         output
-//     }
+    //         output
+    //     }
 }

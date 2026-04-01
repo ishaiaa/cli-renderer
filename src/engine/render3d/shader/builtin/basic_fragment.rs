@@ -17,29 +17,27 @@ impl FragmentShader for BasicFragmentShader {
     fn run(&self, input: &FragmentInput, u: &Uniforms) -> Vec3 {
         let light = &u.directional_light;
 
-        // Ensure normalization (safe even if already normalized)
         let normal = input.normal.normalize();
 
-        // Direction from fragment → light
         let light_dir = -light.direction.normalize();
 
-        
 
-        // Diffuse (Lambert)
+        //model normal
+        let model_normal = (u.normal_matrix.inverse() * input.normal.to_vec4(0.0)).to_vec3().normalize();
+
+        // Diffuse
         let diff = normal.dot(light_dir).max(0.0);
-
-        let base_color = u.color;
-
+        // let base_color = u.color;
+        let base_color = model_normal.abs(); // visualize normals as colors
+        // let base_color = input.uv.to_vec3(0.0); // visualize normals as colors
         let diffuse = base_color * diff * light.intensity;
         
-        // ambient (constant light)
-        let ambient_strength = 0.2; // tweak this
+        // ambient
+        let ambient_strength = 0.2;
         let ambient = base_color * ambient_strength;
         
-        // combine
         let color = ambient + diffuse;
 
-        // apply light color
         color * light.color
     }
 }

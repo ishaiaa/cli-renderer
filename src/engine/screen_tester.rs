@@ -1,5 +1,5 @@
 use crate::engine::{Display, GameObject, InputState};
-use crossterm::style::Color;
+use crate::engine::Color;
 
 pub struct ScreenTester {
     time: f32,
@@ -27,11 +27,11 @@ impl ScreenTester {
             _ => (1.0, 0.0, 0.0), // fallback
         };
 
-        Color::Rgb {
-            r: (c.0 * 255.0) as u8,
-            g: (c.1 * 255.0) as u8,
-            b: (c.2 * 255.0) as u8,
-        }
+        Color::rgb (
+            (c.0 * 255.0) as u8,
+            (c.1 * 255.0) as u8,
+            (c.2 * 255.0) as u8,
+        )
     }
 }
 

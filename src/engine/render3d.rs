@@ -14,8 +14,8 @@ pub use object3d::Object3D;
 pub use shader::{FragmentShader, VertexShader};
 pub use vertex::Vertex;
 
-use crossterm::style::Color;
 
+use crate::engine::Color;
 use crate::engine::Display;
 use crate::engine::GameObject;
 use crate::engine::Scene3D;
@@ -25,13 +25,17 @@ use crate::mafs::Mat4;
 use crate::mafs::{Vec2, Vec3};
 
 pub struct Render3D {
+    pixel_buffer: Vec<Vec3>,
     depth_buffer: Vec<f32>,
+    sample_scale: usize,
 }
 
 impl Render3D {
     pub fn new() -> Self {
         Self {
+            pixel_buffer: Vec::new(),
             depth_buffer: Vec::new(),
+            sample_scale: 2,
         }
     }
 
@@ -57,28 +61,35 @@ impl Render3D {
     }
 
     pub fn load_obj(path: &str) -> (Vec<Vertex>, Vec<[usize; 3]>) {
-        let (models, _) =
-            tobj::load_obj(path, &tobj::LoadOptions::default()).expect("Failed to load OBJ");
-
+        let (models, _) = tobj::load_obj(
+            path,
+            &tobj::LoadOptions {
+                triangulate: true,
+                single_index: true,
+                ..Default::default()
+            },
+        )
+        .expect("Failed to load OBJ");
+    
         let mut vertices = Vec::new();
         let mut indices = Vec::new();
-
+    
         for m in models {
             let mesh = &m.mesh;
-
+    
             let has_normals = !mesh.normals.is_empty();
             let has_uvs = !mesh.texcoords.is_empty();
-
-            // Build vertices
+    
             let vertex_count = mesh.positions.len() / 3;
-
+    
+            // Build vertices (now SAFE because of single_index)
             for i in 0..vertex_count {
                 let position = Vec3::new(
                     mesh.positions[i * 3],
                     mesh.positions[i * 3 + 1],
                     mesh.positions[i * 3 + 2],
                 );
-
+    
                 let normal = if has_normals {
                     Vec3::new(
                         mesh.normals[i * 3],
@@ -88,19 +99,22 @@ impl Render3D {
                 } else {
                     Vec3::zero()
                 };
-
+    
                 let uv = if has_uvs {
-                    Vec2::new(mesh.texcoords[i * 2], mesh.texcoords[i * 2 + 1])
+                    Vec2::new(
+                        mesh.texcoords[i * 2],
+                        mesh.texcoords[i * 2 + 1],
+                    )
                 } else {
                     Vec2::zero()
                 };
-
+    
                 let color = Vec3::new(1.0, 1.0, 1.0);
-
+    
                 vertices.push(Vertex::new(position, normal, color, uv));
             }
-
-            // Build indices
+    
+            // Indices (already triangulated)
             for i in 0..mesh.indices.len() / 3 {
                 indices.push([
                     mesh.indices[i * 3] as usize,
@@ -108,12 +122,12 @@ impl Render3D {
                     mesh.indices[i * 3 + 2] as usize,
                 ]);
             }
-
+    
             if !has_normals {
                 Render3D::calculate_model_normals(&mut vertices, &indices);
             }
         }
-
+    
         (vertices, indices)
     }
 
@@ -133,7 +147,14 @@ impl Render3D {
         Vec2::new((ndc.x + 1.0) * 0.5 * width, (1.0 - ndc.y) * 0.5 * height)
     }
 
-    pub fn draw_object(&mut self, display: &mut Display, object: &Object3D, scene: &Scene3D) {
+    fn is_top_left(p0: &Vec2, p1: &Vec2) -> bool {
+        let dy = p1.y - p0.y;
+        let dx = p1.x - p0.x;
+    
+        (dy > 0.0) || (dy == 0.0 && dx < 0.0)
+    }
+
+    pub fn draw_object(&mut self, (width, height): (usize, usize), object: &Object3D, scene: &Scene3D) {
         let model_matrix =
             Mat4::translation(object.position.x, object.position.y, object.position.z)
                 * Mat4::rotation_x(object.rotation.x.to_radians())
@@ -147,21 +168,25 @@ impl Render3D {
             scene.camera.up,
         );
 
+        let aspect_ratio = width as f32 / height as f32;
+
         let projection_matrix = Mat4::perspective(
             scene.camera.fov.to_radians(),
-            display.aspect_ratio(true),
+            aspect_ratio,
             scene.camera.near,
             scene.camera.far,
         );
 
         let uniforms = shader::Uniforms {
             model: model_matrix,
+            normal_matrix: model_matrix.normal_matrix(),
             view: view_matrix,
             projection: projection_matrix,
             mvp: projection_matrix * view_matrix * model_matrix,
 
             color: Vec3::new(1.0, 1.0, 1.0),
             directional_light: scene.directional_light,
+            samplers: object.material.textures.clone(),
         };
 
         //VERTEX SHADER
@@ -186,13 +211,17 @@ impl Render3D {
                 continue; // just skip for now
             }
 
-            let p0 = Render3D::to_screen(n0, display.width as f32, display.height as f32 * 2.0);
-            let p1 = Render3D::to_screen(n1, display.width as f32, display.height as f32 * 2.0);
-            let p2 = Render3D::to_screen(n2, display.width as f32, display.height as f32 * 2.0);
+            let p0 = Render3D::to_screen(n0, width as f32, height as f32);
+            let p1 = Render3D::to_screen(n1, width as f32, height as f32);
+            let p2 = Render3D::to_screen(n2, width as f32, height as f32);
 
-            let e0 = Edge::new(&p0, &p1);
-            let e1 = Edge::new(&p1, &p2);
-            let e2 = Edge::new(&p2, &p0);
+            let e0 = Edge::new(&p1, &p2);
+            let e1 = Edge::new(&p2, &p0);
+            let e2 = Edge::new(&p0, &p1);
+
+            let e0_top_left = Render3D::is_top_left(&p1, &p2);
+            let e1_top_left = Render3D::is_top_left(&p2, &p0);
+            let e2_top_left = Render3D::is_top_left(&p0, &p1);
 
             let area = Edge::edge(&Edge::new(&p0, &p1), &p2);
 
@@ -207,11 +236,14 @@ impl Render3D {
                 for x in min.x as usize..=max.x as usize {
                     let p = Vec2::new(x as f32 + 0.5, y as f32 + 0.5);
 
-                    let w0 = Edge::edge(&Edge::new(&p1, &p2), &p);
-                    let w1 = Edge::edge(&Edge::new(&p2, &p0), &p);
-                    let w2 = Edge::edge(&Edge::new(&p0, &p1), &p);
+                    let w0 = Edge::edge(&e0, &p);
+                    let w1 = Edge::edge(&e1, &p);
+                    let w2 = Edge::edge(&e2, &p);
 
-                    if w0 >= 0.0 && w1 >= 0.0 && w2 >= 0.0 {
+                    if  (w0 > 0.0 || (w0 == 0.0 && e0_top_left)) &&
+                        (w1 > 0.0 || (w1 == 0.0 && e1_top_left)) &&
+                        (w2 > 0.0 || (w2 == 0.0 && e2_top_left)) 
+                    {
                         let alpha = w0 / area;
                         let beta = w1 / area;
                         let gamma = w2 / area;
@@ -226,9 +258,9 @@ impl Render3D {
                         let w1 = w1 / sum;
                         let w2 = w2 / sum;
 
-                        let z = w0 * n0.z + w1 * n1.z + w2 * n2.z;
+                        let z = w0 * v0.position.z + w1 * v1.position.z + w2 * v2.position.z;
 
-                        let idx = (y as usize) * display.width + (x as usize);
+                        let idx = (y as usize) * width + (x as usize);
                         if z < self.depth_buffer[idx] {
                             self.depth_buffer[idx] = z;
                             let interpolated_position =
@@ -249,15 +281,7 @@ impl Render3D {
                                 .fragment_shader
                                 .run(&fragment_input, &uniforms);
 
-                            display.set_subpixel(
-                                x as usize,
-                                y as usize,
-                                Color::Rgb {
-                                    r: (color.x.clamp(0.0, 1.0) * 255.0) as u8,
-                                    g: (color.y.clamp(0.0, 1.0) * 255.0) as u8,
-                                    b: (color.z.clamp(0.0, 1.0) * 255.0) as u8,
-                                },
-                            );
+                            self.pixel_buffer[idx] = color;
                         }
                     }
                 }
@@ -266,13 +290,45 @@ impl Render3D {
     }
 
     pub fn render_scene(&mut self, scene: &Scene3D, display: &mut Display) {
-        self.depth_buffer = vec![f32::INFINITY; display.width * display.height * 2];
+        
+        let height = display.height * 2 * self.sample_scale;
+        let width = display.width * self.sample_scale;
+        
+        self.pixel_buffer = vec![Vec3::zero(); width * height];
+        self.depth_buffer = vec![f32::INFINITY; width * height];
 
-        display.set_area_bg(0, 0, display.width, display.height, Color::Black);
-        display.set_area_fg(0, 0, display.width, display.height, Color::Black);
+        display.set_area_bg(0, 0, display.width, display.height, Color::rgb(0, 0, 0));
+        display.set_area_fg(0, 0, display.width, display.height, Color::rgb(0, 0, 0));
 
         for object in scene.objects.iter() {
-            self.draw_object(display, object, &scene);
+            self.draw_object((width, height), object, &scene);
+        }
+
+        for y in 0..(height/self.sample_scale) {
+            for x in 0..(width/self.sample_scale) {
+                let mut color = Vec3::zero();
+                for sy in 0..self.sample_scale {
+                    for sx in 0..self.sample_scale {
+                        let idx = ((y * self.sample_scale + sy) * width + (x * self.sample_scale + sx)) as usize;
+                        color = color + self.pixel_buffer[idx];
+                    }
+                }
+                color = color / (self.sample_scale * self.sample_scale) as f32;
+
+                if color == Vec3::zero() {
+                    continue;
+                }
+
+                display.set_subpixel(
+                    x as usize,
+                    y as usize,
+                    Color::rgb(
+                        (color.x.clamp(0.0, 1.0) * 255.0) as u8,
+                        (color.y.clamp(0.0, 1.0) * 255.0) as u8,
+                        (color.z.clamp(0.0, 1.0) * 255.0) as u8,
+                    ),
+                );
+            }
         }
     }
 }
