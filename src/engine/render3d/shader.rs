@@ -19,5 +19,5 @@ pub trait VertexShader {
 }
 
 pub trait FragmentShader {
-    fn run(&self, input: &FragmentInput, u: &Uniforms) -> Vec3;
+    fn run(&self, input: &FragmentInput, u: &Uniforms) -> Option<Vec3>;
 }

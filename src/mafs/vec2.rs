@@ -65,6 +65,17 @@ impl Vec2 {
         }
         self / len
     }
+
+    pub fn lerp(self, other: Vec2, t: f32) -> Vec2 {
+        self * (1.0 - t) + other * t
+    }
+
+    pub fn clamp(self, min: Vec2, max: Vec2) -> Vec2 {
+        Vec2::new(
+            self.x.max(min.x).min(max.x),
+            self.y.max(min.y).min(max.y)
+        )
+    }
 }
 
 // v1 + v2

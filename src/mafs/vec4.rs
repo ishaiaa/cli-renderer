@@ -68,6 +68,10 @@ impl Vec4 {
         }
         self / len
     }
+
+    pub fn lerp(self, other: Vec4, t: f32) -> Vec4 {
+        self * (1.0 - t) + other * t
+    }
 }
 
 // v1 + v2

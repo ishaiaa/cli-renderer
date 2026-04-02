@@ -1,19 +1,20 @@
 use crate::{
-    engine::render3d::Vertex, 
+    engine::render3d::{Face, Vertex, shader::Sampler2D}, 
     mafs::Vec3
 };
 
 pub struct Model {
     pub vertices: Vec<Vertex>,
-    pub indices: Vec<[usize;3]>,
-    
+    pub indices: Vec<Face>,
+    pub model_textures: Vec<Sampler2D>,
 }
 
 impl Model {
-    pub fn new((vertices, indices): (Vec<Vertex>, Vec<[usize;3]>)) -> Self {
+    pub fn new((vertices, indices, textures): (Vec<Vertex>, Vec<Face>, Vec<Sampler2D>)) -> Self {
         let mut self_return = Self {
             vertices,
             indices,
+            model_textures: textures,
         };
 
         self_return.center();

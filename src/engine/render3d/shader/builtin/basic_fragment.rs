@@ -14,7 +14,7 @@ use crate::{
 pub struct BasicFragmentShader;
 
 impl FragmentShader for BasicFragmentShader {
-    fn run(&self, input: &FragmentInput, u: &Uniforms) -> Vec3 {
+    fn run(&self, input: &FragmentInput, u: &Uniforms) -> Option<Vec3> {
         let light = &u.directional_light;
 
         let normal = input.normal.normalize();
@@ -38,6 +38,6 @@ impl FragmentShader for BasicFragmentShader {
         
         let color = ambient + diffuse;
 
-        color * light.color
+        Some(color * light.color)
     }
 }

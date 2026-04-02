@@ -21,7 +21,7 @@ impl Camera {
 
             fov: 70.0,
             near: 0.1,
-            far: 100.0,
+            far: 1000.0,
         }
     }
 
