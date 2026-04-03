@@ -28,6 +28,7 @@ pub struct Scene3D {
     pub directional_light: DirectionalLight,
     pub camera: Camera,
     pub renderer: Render3D,
+    pub movement_multiplier: f32,
 }
 
 impl Scene3D {
@@ -40,7 +41,8 @@ impl Scene3D {
                 intensity: 1.0,
             },
             camera: Camera::new(Vec3::new(40.0, 2.0, 5.0)),
-            renderer: Render3D::new()
+            renderer: Render3D::new(),
+            movement_multiplier: 1.0,
         }
     }
 
@@ -73,30 +75,17 @@ impl Scene3D {
 
         self.objects.push(
             Object3D::new(
-                Model::new(Render3D::load_obj("assets/base.obj")),
+                Model::new(Render3D::load_obj("assets/base1/base.obj")),
                 Vec3::new(-30.0, 0.0, 0.0),
                 Material::new(Box::new(BasicVertexShader), Box::new(MtlTexturedFragmentShader))
             )
         );
 
-        self.objects.push(
-            Object3D::new(
-                Model::new(Render3D::load_obj("assets/cube.obj")),
-                Vec3::new(-60.0, 0.0, 0.0),
-                Material::new(Box::new(BasicVertexShader), Box::new(TexturedFragmentShader))
-            )
-        );
-
-        self.objects[1].material.textures.push(Sampler2D::from_tga("assets/dirt.tga").unwrap());
 
         self.objects[0].scale = Vec3::new(3.0, 3.0, 3.0);
-        self.objects[1].scale = Vec3::new(3.0, 3.0, 3.0);
     }
 
     pub fn update(&mut self, dt: f32, input_events: &super::InputState, display: &mut Display) {
-
-        self.objects[1].rotation.y += dt * 30.0;
-
         // move camera with arrow keys (yaw/pitch)
         if input_events.is_key_down(crossterm::event::KeyCode::Up) {
             self.camera.pitch += dt * 50.0;
@@ -111,20 +100,27 @@ impl Scene3D {
             self.camera.yaw += dt * 50.0;
         }
 
+        if input_events.is_key_down(crossterm::event::KeyCode::Char(' ')) {
+            self.movement_multiplier = 3.0;
+        }
+        else {
+            self.movement_multiplier = 1.0;
+        }
+
         //move camera with WASD (forward/left/backward/right)
         let forward = self.camera.forward().normalize();
         let right = forward.cross(self.camera.up).normalize();
         if input_events.is_key_down(crossterm::event::KeyCode::Char('w')) {
-            self.camera.position = self.camera.position + forward * dt * 20.0;
+            self.camera.position = self.camera.position + forward * dt * 20.0 * self.movement_multiplier;
         }
         if input_events.is_key_down(crossterm::event::KeyCode::Char('s')) {
-            self.camera.position = self.camera.position - forward * dt * 20.0;
+            self.camera.position = self.camera.position - forward * dt * 20.0 * self.movement_multiplier;
         }
         if input_events.is_key_down(crossterm::event::KeyCode::Char('a')) {
-            self.camera.position = self.camera.position - right * dt * 20.0;
+            self.camera.position = self.camera.position - right * dt * 20.0 * self.movement_multiplier;
         }
         if input_events.is_key_down(crossterm::event::KeyCode::Char('d')) {
-            self.camera.position = self.camera.position + right * dt * 20.0;
+            self.camera.position = self.camera.position + right * dt * 20.0 * self.movement_multiplier;
         }        
     }
 }

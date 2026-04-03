@@ -16,19 +16,18 @@ impl FragmentShader for MtlTexturedFragmentShader {
         if input.material_texture.is_none() {
             return Some(Vec3::new(1.0, 0.0, 1.0)); // magenta for missing texture
         }
-        let uv_clamped = Vec2::new(input.uv.x.fract(), input.uv.y.fract());
 
-        let color = input.material_texture.as_ref().unwrap().uv(uv_clamped);
+        let color = input.material_texture.as_ref().unwrap().uv(input.uv);
 
         if color.w < 0.5 {
             None // discard transparent fragments
         } else {
             let model_normal = (u.normal_matrix.inverse() * input.normal.to_vec4(0.0)).to_vec3().normalize();
-            if model_normal.x.abs() > 0.5 {
+            if model_normal.x.abs() > 0.75 {
                 return Some(color.to_vec3() * Vec3::new(0.7, 0.7, 0.7)); // red for x-facing
             }
 
-            if model_normal.z.abs() > 0.5 {
+            if model_normal.z.abs() > 0.75 {
                 return Some(color.to_vec3() * Vec3::new(0.85, 0.85, 0.85)); // red for x-facing
             }
 

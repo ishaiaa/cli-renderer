@@ -67,6 +67,10 @@ impl GameObject for Wrap3D {
             self.renderer.debug_tile = !self.renderer.debug_tile;
         }
 
+        if input_events.is_key_pressed(KeyCode::Char('6')) {
+            self.renderer.checker_render = !self.renderer.checker_render;
+        }
+
 
         self.scene.update(dt, input_events, display);
         self.renderer.render_scene(&self.scene, display);

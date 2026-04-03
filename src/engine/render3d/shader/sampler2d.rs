@@ -97,15 +97,21 @@ impl Sampler2D {
         })
     }
 
+    fn wrap(v: f32) -> f32 {
+        ((v % 1.0) + 1.0) % 1.0
+    }
+
     pub fn uv_to_pixel(&self, uv: Vec2) -> Vec2 {
-        let x = (uv.x * (self.width - 1) as f32) as usize;
-        let y = (uv.y * (self.height - 1) as f32) as usize;
+        let uvs = Vec2::new(Sampler2D::wrap(uv.x), Sampler2D::wrap(uv.y));
+
+        let x = (uvs.x * (self.width) as f32) as usize;
+        let y = (uvs.y * (self.height) as f32) as usize;
         Vec2::new(x as f32, y as f32)
     }
 
     pub fn pixel_to_uv(&self, pixel: Vec2) -> Vec2 {
-        let x = pixel.x / (self.width - 1) as f32;
-        let y = pixel.y / (self.height - 1) as f32;
+        let x = pixel.x / (self.width) as f32;
+        let y = pixel.y / (self.height) as f32;
         Vec2::new(x, y)
     }
 
