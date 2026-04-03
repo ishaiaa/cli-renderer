@@ -8,6 +8,7 @@ pub struct Mat4 {
 }
 
 impl Mat4 {
+    #[inline(always)]
     pub fn identity() -> Self {
         Self {
             m: [
@@ -19,6 +20,7 @@ impl Mat4 {
         }
     }
 
+    #[inline(always)]
     pub fn translation(x: f32, y: f32, z: f32) -> Self {
         let mut m = Self::identity();
         m.m[0][3] = x;
@@ -27,6 +29,7 @@ impl Mat4 {
         m
     }
 
+    #[inline(always)]
     pub fn scale(x: f32, y: f32, z: f32) -> Self {
         let mut m = Self::identity();
         m.m[0][0] = x;
@@ -35,6 +38,7 @@ impl Mat4 {
         m
     }
 
+    #[inline(always)]
     pub fn rotation_x(angle: f32) -> Self {
         let (s, c) = angle.sin_cos();
     
@@ -48,6 +52,7 @@ impl Mat4 {
         }
     }
 
+    #[inline(always)]
     pub fn rotation_y(angle: f32) -> Self {
         let (s, c) = angle.sin_cos();
     
@@ -61,6 +66,7 @@ impl Mat4 {
         }
     }
 
+    #[inline(always)]
     pub fn rotation_z(angle: f32) -> Self {
         let (s, c) = angle.sin_cos();
     
@@ -74,6 +80,7 @@ impl Mat4 {
         }
     }
 
+    #[inline(always)]
     pub fn perspective(fov_y: f32, aspect: f32, near: f32, far: f32) -> Self {
         let f = 1.0 / (fov_y / 2.0).tan();
     
@@ -87,6 +94,7 @@ impl Mat4 {
         }
     }
 
+    #[inline(always)]
     pub fn look_at(eye: Vec3, target: Vec3, up: Vec3) -> Self {
         let z = (eye - target).normalize(); // forward
         let x = up.cross(z).normalize();    // right
@@ -102,6 +110,7 @@ impl Mat4 {
         }
     }
 
+    #[inline(always)]
     fn mul_vec4(&self, v: Vec4) -> Vec4 {
         let x = self.m[0][0]*v.x + self.m[0][1]*v.y + self.m[0][2]*v.z + self.m[0][3]*v.w;
         let y = self.m[1][0]*v.x + self.m[1][1]*v.y + self.m[1][2]*v.z + self.m[1][3]*v.w;
@@ -111,6 +120,7 @@ impl Mat4 {
         Vec4::new(x, y, z, w)
     }
 
+    #[inline(always)]
     fn mul_mat4(self, rhs: Mat4) -> Mat4 {
         let mut result = [[0.0; 4]; 4];
 
@@ -127,6 +137,7 @@ impl Mat4 {
         Mat4 { m: result }
     }
 
+    #[inline(always)]
     pub fn transpose(self) -> Self {
         let mut m = [[0.0; 4]; 4];
     
@@ -139,6 +150,7 @@ impl Mat4 {
         Self { m }
     }
 
+    #[inline(always)]
     pub fn inverse(self) -> Self {
         let m = self.m;
     
@@ -209,6 +221,7 @@ impl Mat4 {
         Self { m: inv }
     }
 
+    #[inline(always)]
     pub fn normal_matrix(self) -> Self {
         self.inverse().transpose()
     }
@@ -217,6 +230,7 @@ impl Mat4 {
 impl Mul<Vec4> for Mat4 {
     type Output = Vec4;
 
+    #[inline(always)]
     fn mul(self, v: Vec4) -> Vec4 {
         self.mul_vec4(v)
     }
@@ -225,6 +239,7 @@ impl Mul<Vec4> for Mat4 {
 impl Mul for Mat4 {
     type Output = Mat4;
 
+    #[inline(always)]
     fn mul(self, rhs: Mat4) -> Mat4 {
         self.mul_mat4(rhs)
     }

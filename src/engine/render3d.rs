@@ -7,9 +7,13 @@ pub mod shader;
 mod vertex;
 mod face;
 mod mtl;
+mod screen_triangle;
 
+use core::f32;
 use std::collections::HashMap;
 use std::hash::Hash;
+use rayon::prelude::*;
+
 
 pub use camera::Camera;
 pub use edge::Edge;
@@ -20,6 +24,7 @@ pub use shader::{FragmentShader, VertexShader};
 pub use vertex::Vertex;
 pub use face::Face;
 pub use mtl::Mtl;
+pub use screen_triangle::ScreenTriangle;
 
 use crate::engine::Color;
 use crate::engine::Display;
@@ -27,6 +32,7 @@ use crate::engine::GameObject;
 use crate::engine::Scene3D;
 use crate::engine::render3d::shader::DirectionalLight;
 use crate::engine::render3d::shader::Sampler2D;
+use crate::engine::render3d::shader::Uniforms;
 use crate::engine::render3d::shader::VertexOut;
 use crate::mafs::Mat4;
 use crate::mafs::Vec4;
@@ -58,10 +64,20 @@ impl Plane {
     }
 }
 
+struct BufferPtrs {
+    pixel: *mut Vec3,
+    depth: *mut f32,
+}
+
+// SAFETY: We guarantee that each thread writes to disjoint regions
+unsafe impl Sync for BufferPtrs {}
+
 pub struct Render3D {
     pixel_buffer: Vec<Vec3>,
     depth_buffer: Vec<f32>,
-    sample_scale: usize,
+    pub sample_scale: usize,
+    pub tile_size: usize,
+    pub debug_tile: bool,
 }
 
 impl Render3D {
@@ -70,6 +86,8 @@ impl Render3D {
             pixel_buffer: Vec::new(),
             depth_buffer: Vec::new(),
             sample_scale: 2,
+            tile_size: 32,
+            debug_tile: false
         }
     }
 
@@ -269,18 +287,18 @@ impl Render3D {
         (dy > 0.0) || (dy == 0.0 && dx < 0.0)
     }
 
-    pub fn draw_object(
+    pub fn vertex_stage(
         &mut self,
         (width, height): (usize, usize),
         object: &Object3D,
         scene: &Scene3D,
-    ) {
+    ) -> (Vec<ScreenTriangle>, Uniforms) {
         let model_matrix =
-            Mat4::translation(object.position.x, object.position.y, object.position.z)
-                * Mat4::rotation_x(object.rotation.x.to_radians())
-                * Mat4::rotation_y(object.rotation.y.to_radians())
-                * Mat4::rotation_z(object.rotation.z.to_radians())
-                * Mat4::scale(object.scale.x, object.scale.y, object.scale.z);
+        Mat4::translation(object.position.x, object.position.y, object.position.z)
+            * Mat4::rotation_x(object.rotation.x.to_radians())
+            * Mat4::rotation_y(object.rotation.y.to_radians())
+            * Mat4::rotation_z(object.rotation.z.to_radians())
+            * Mat4::scale(object.scale.x, object.scale.y, object.scale.z);
 
         let view_matrix = Mat4::look_at(
             scene.camera.position,
@@ -316,6 +334,8 @@ impl Render3D {
             .iter()
             .map(|v| object.material.vertex_shader.run(v, &uniforms))
             .collect();
+
+        let mut screen_triangles: Vec<ScreenTriangle> = Vec::new();
 
         //RASTERIZATION + FRAGMENT SHADER
         for tri in object.model.indices.iter() {
@@ -359,86 +379,205 @@ impl Render3D {
                 let p1 = Render3D::to_screen(n1, width as f32, height as f32);
                 let p2 = Render3D::to_screen(n2, width as f32, height as f32);
 
-                let e0 = Edge::new(&p1, &p2);
-                let e1 = Edge::new(&p2, &p0);
-                let e2 = Edge::new(&p0, &p1);
-
-                let e0_top_left = Render3D::is_top_left(&p1, &p2);
-                let e1_top_left = Render3D::is_top_left(&p2, &p0);
-                let e2_top_left = Render3D::is_top_left(&p0, &p1);
-
+                
                 let area = Edge::edge(&Edge::new(&p0, &p1), &p2);
 
                 if area <= 0.0 {
                     continue;
                 }
 
-                let min = Vec2::new(p0.x.min(p1.x).min(p2.x), p0.y.min(p1.y).min(p2.y));
-                let max = Vec2::new(p0.x.max(p1.x).max(p2.x), p0.y.max(p1.y).max(p2.y));
+                screen_triangles.push(ScreenTriangle {
+                    v0: v0.clone(),
+                    v1: v1.clone(),
+                    v2: v2.clone(),
+                    p0,
+                    p1,
+                    p2,
+                    material_id: tri.material_id,
+                });
+            }
+        }
 
-                for y in min.y as usize..=max.y as usize {
-                    for x in min.x as usize..=max.x as usize {
-                        let p = Vec2::new(x as f32 + 0.5, y as f32 + 0.5);
+        return (screen_triangles, uniforms);
+    }
 
-                        let w0 = Edge::edge(&e0, &p);
-                        let w1 = Edge::edge(&e1, &p);
-                        let w2 = Edge::edge(&e2, &p);
+    pub fn tile_rasterizer(
+        min: Vec2,
+        max: Vec2,
+        width: usize,
+        object: &Object3D,
+        screen_triangles: Vec<ScreenTriangle>,
+        uniforms: &Uniforms,
+        buffers: &BufferPtrs
+    ) {
+        for triangle in screen_triangles.iter() {
 
-                        if (w0 > 0.0 || (w0 == 0.0 && e0_top_left))
-                            && (w1 > 0.0 || (w1 == 0.0 && e1_top_left))
-                            && (w2 > 0.0 || (w2 == 0.0 && e2_top_left))
-                        {
-                            let alpha = w0 / area;
-                            let beta = w1 / area;
-                            let gamma = w2 / area;
+            let e0 = Edge::new(&triangle.p1, &triangle.p2);
+            let e1 = Edge::new(&triangle.p2, &triangle.p0);
+            let e2 = Edge::new(&triangle.p0, &triangle.p1);
 
-                            let w0 = alpha / v0.position.w;
-                            let w1 = beta / v1.position.w;
-                            let w2 = gamma / v2.position.w;
+            let e0_top_left = Render3D::is_top_left(&triangle.p1, &triangle.p2);
+            let e1_top_left = Render3D::is_top_left(&triangle.p2, &triangle.p0);
+            let e2_top_left = Render3D::is_top_left(&triangle.p0, &triangle.p1);
 
-                            let sum = w0 + w1 + w2;
+            let area = Edge::edge(&Edge::new(&triangle.p0, &triangle.p1), &triangle.p2);
 
-                            let w0 = w0 / sum;
-                            let w1 = w1 / sum;
-                            let w2 = w2 / sum;
 
-                            let z = w0 * v0.position.z + w1 * v1.position.z + w2 * v2.position.z;
+            for y in min.y as usize..=max.y as usize {
+                for x in min.x as usize..=max.x as usize {
+                    // if (y+x) % 2 == 0 {
+                    //     continue;
+                    // }
+                    let p = Vec2::new(x as f32 + 0.5, y as f32 + 0.5);
+    
+                    let w0 = Edge::edge(&e0, &p);
+                    let w1 = Edge::edge(&e1, &p);
+                    let w2 = Edge::edge(&e2, &p);
 
-                            let idx = (y as usize) * width + (x as usize);
-                            if z < self.depth_buffer[idx] {
-                                let interpolated_position = v0.world_position * w0
-                                    + v1.world_position * w1
-                                    + v2.world_position * w2;
-                                let interpolated_normal =
-                                    v0.normal * w0 + v1.normal * w1 + v2.normal * w2;
-                                let interpolated_uv = v0.uv * w0 + v1.uv * w1 + v2.uv * w2;
 
-                                let fragment_input = shader::FragmentInput {
-                                    position: interpolated_position,
-                                    normal: interpolated_normal.normalize(),
-                                    uv: interpolated_uv,
-                                    depth: z,
-                                    material_texture: object.model.model_textures.get(tri.material_id).cloned(),
-                                };
-                                //FRAGMENT SHADER
-                                let color = object
-                                    .material
-                                    .fragment_shader
-                                    .run(&fragment_input, &uniforms);
+    
+                    if (w0 > 0.0 || (w0 == 0.0 && e0_top_left))
+                        && (w1 > 0.0 || (w1 == 0.0 && e1_top_left))
+                        && (w2 > 0.0 || (w2 == 0.0 && e2_top_left))
+                    {
+                        let alpha = w0 / area;
+                        let beta = w1 / area;
+                        let gamma = w2 / area;
+    
+                        let w0 = alpha / triangle.v0.position.w;
+                        let w1 = beta / triangle.v1.position.w;
+                        let w2 = gamma / triangle.v2.position.w;
+    
+                        let sum = w0 + w1 + w2;
+    
+                        let w0 = w0 / sum;
+                        let w1 = w1 / sum;
+                        let w2 = w2 / sum;
+    
+                        let z = w0 * triangle.v0.position.z + w1 * triangle.v1.position.z + w2 * triangle.v2.position.z;
+    
+                        let idx = (y as usize) * width + (x as usize);
 
-                                if color.is_none() {
-                                    continue; // discard fragment
-                                }
+                        let mut depth = f32::INFINITY;
+                        
+                        unsafe {
+                            depth = *buffers.depth.add(idx);
+                        }
 
-                                self.pixel_buffer[idx] = color.unwrap();
-                                self.depth_buffer[idx] = z;
-
+                        if z < depth {
+                            let interpolated_position = triangle.v0.world_position * w0
+                                + triangle.v1.world_position * w1
+                                + triangle.v2.world_position * w2;
+                            let interpolated_normal =
+                            triangle.v0.normal * w0 + triangle.v1.normal * w1 + triangle.v2.normal * w2;
+                            let interpolated_uv = triangle.v0.uv * w0 + triangle.v1.uv * w1 + triangle.v2.uv * w2;
+    
+                            let fragment_input = shader::FragmentInput {
+                                position: interpolated_position,
+                                normal: interpolated_normal.normalize(),
+                                uv: interpolated_uv,
+                                depth: z,
+                                material_texture: object.model.model_textures.get(triangle.material_id).cloned(),
+                            };
+                            //FRAGMENT SHADER
+                            let color = object
+                                .material
+                                .fragment_shader
+                                .run(&fragment_input, &uniforms);
+    
+                            if color.is_none() {
+                                continue; // discard fragment
                             }
+    
+                            unsafe {
+                                *buffers.pixel.add(idx) = color.unwrap();
+                                // *buffers.pixel.add(idx+1) = color.unwrap();
+                                *buffers.depth.add(idx) = z;
+                                // *buffers.depth.add(idx+1) = z;
+                            }
+
                         }
                     }
                 }
             }
         }
+    }
+
+    pub fn draw_object(
+        &mut self,
+        (width, height): (usize, usize),
+        object: &Object3D,
+        scene: &Scene3D,
+    ) {
+        let (screen_triangles, uniforms) = self.vertex_stage((width, height), object, scene);
+        
+        let tile_size = self.tile_size;
+
+        let tiles_x = (width + tile_size - 1) / tile_size;
+        let tiles_y = (height + tile_size - 1) / tile_size;
+
+        let mut triangle_bin: Vec<Vec<Vec<ScreenTriangle>>> = Vec::with_capacity(tiles_y);
+
+        for y in 0..=tiles_y {
+            let mut row = Vec::with_capacity(tiles_x);
+            for x in 0..=tiles_x {
+                row.push(Vec::new());
+            }
+            triangle_bin.push(row);
+        }
+
+        for tri in &screen_triangles {
+            let tri_min = Vec2::min(tri.p0, Vec2::min(tri.p1, tri.p2));
+            let tri_max = Vec2::max(tri.p0, Vec2::max(tri.p1, tri.p2));
+
+            let min_tile_x = (tri_min.x as usize / tile_size) as usize;
+            let max_tile_x = (tri_max.x as usize / tile_size) as usize;
+            let min_tile_y = (tri_min.y as usize / tile_size) as usize;
+            let max_tile_y = (tri_max.y as usize / tile_size) as usize;
+        
+            for ty in min_tile_y..=max_tile_y {
+                for tx in min_tile_x..=max_tile_x {
+                    triangle_bin[ty][tx].push(tri.clone());
+                }
+            }
+        }
+    
+        let debug = self.debug_tile;
+
+        let buffers = BufferPtrs {
+            pixel: self.pixel_buffer.as_mut_ptr(),
+            depth: self.depth_buffer.as_mut_ptr(),
+        };
+
+        (0..tiles_y*tiles_x).into_par_iter().for_each(|tile_index| {
+
+            let ty = tile_index % tiles_y;
+            let tx = tile_index / tiles_y;
+            
+            if (ty+tx) % 2 == 0 && debug {
+                return;
+            }
+
+            let min_x = tx * tile_size;
+            let min_y = ty * tile_size;
+
+            let max_x = ((tx + 1) * tile_size - 1).min(width);
+            let max_y = ((ty + 1) * tile_size - 1).min(height);
+
+            let min = Vec2::new(min_x as f32, min_y as f32); //do this
+            let max = Vec2::new(max_x as f32, max_y as f32); //do this
+
+            Render3D::tile_rasterizer(
+                min, 
+                max, 
+                width, 
+                object, 
+                triangle_bin[ty][tx].clone(), 
+                &uniforms, 
+                &buffers
+            );
+            
+        });
     }
 
     pub fn render_scene(&mut self, scene: &Scene3D, display: &mut Display) {

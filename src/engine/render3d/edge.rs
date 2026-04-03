@@ -17,6 +17,7 @@ impl Edge {
         }
     }
 
+    #[inline(always)]
     pub fn edge(e: &Edge, p: &Vec2) -> f32 {
         (p.x - e.x0) * e.dy
         - (p.y - e.y0) * e.dx

@@ -1,0 +1,3703 @@
+# Wavefront OBJ material file
+# Contains 320 materials
+
+newmtl grass_block_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/grass_block_top_y.tga
+map_Kd tex/grass_block_top_y.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl stone
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/stone.tga
+map_Kd tex/stone.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl dirt
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/dirt.tga
+map_Kd tex/dirt.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl grass_block_side
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/grass_block_side_y.tga
+map_Kd tex/grass_block_side_y.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl oak_planks
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/oak_planks.tga
+map_Kd tex/oak_planks.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl poppy
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/poppy.tga
+map_Kd tex/poppy.tga
+map_d tex/poppy.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl dandelion
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/dandelion.tga
+map_Kd tex/dandelion.tga
+map_d tex/dandelion.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl nether_portal
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0.03 0.03 0.03
+Ke 0.627989 0.627989 0.627989
+# map_Ka tex/nether_portal.tga
+map_Kd tex/nether_portal.tga
+map_d tex/nether_portal.tga
+map_Ke tex/nether_portal.tga
+# illum 4
+# d 0.8
+# Tr 0.2
+# Tf 0.2 0.2 0.2
+
+newmtl cobblestone
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/cobblestone.tga
+map_Kd tex/cobblestone.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl sand
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/sand.tga
+map_Kd tex/sand.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl gravel
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/gravel.tga
+map_Kd tex/gravel.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl oak_log
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/oak_log.tga
+map_Kd tex/oak_log.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl oak_log_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/oak_log_top.tga
+map_Kd tex/oak_log_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl iron_block
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/iron_block.tga
+map_Kd tex/iron_block.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl MWO_chest_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/MWO_chest_top.tga
+map_Kd tex/MWO_chest_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl MWO_chest_side
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/MWO_chest_side.tga
+map_Kd tex/MWO_chest_side.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl MWO_chest_front
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/MWO_chest_front.tga
+map_Kd tex/MWO_chest_front.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl brown_mushroom
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+Ke 0.0172133 0.0172133 0.0172133
+# map_Ka tex/brown_mushroom.tga
+map_Kd tex/brown_mushroom.tga
+map_d tex/brown_mushroom.tga
+map_Ke tex/brown_mushroom.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl iron_ore
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/iron_ore.tga
+map_Kd tex/iron_ore.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl coal_ore
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/coal_ore.tga
+map_Kd tex/coal_ore.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl bookshelf
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/bookshelf.tga
+map_Kd tex/bookshelf.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl mossy_cobblestone
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/mossy_cobblestone.tga
+map_Kd tex/mossy_cobblestone.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl obsidian
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/obsidian.tga
+map_Kd tex/obsidian.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl short_grass
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/short_grass_y.tga
+map_Kd tex/short_grass_y.tga
+map_d tex/short_grass_y.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl MWO_double_chest_front_left
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/MWO_double_chest_front_left.tga
+map_Kd tex/MWO_double_chest_front_left.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl MWO_double_chest_front_right
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/MWO_double_chest_front_right.tga
+map_Kd tex/MWO_double_chest_front_right.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl crafting_table_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/crafting_table_top.tga
+map_Kd tex/crafting_table_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl furnace_front
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/furnace_front.tga
+map_Kd tex/furnace_front.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl furnace_side
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/furnace_side.tga
+map_Kd tex/furnace_side.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl dispenser_front
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/dispenser_front.tga
+map_Kd tex/dispenser_front.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl glass
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0.03 0.03 0.03
+# map_Ka tex/glass.tga
+map_Kd tex/glass.tga
+map_d tex/glass.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl oak_leaves
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/oak_leaves_y.tga
+map_Kd tex/oak_leaves_y.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl coarse_dirt
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/coarse_dirt.tga
+map_Kd tex/coarse_dirt.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl stone_bricks
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/stone_bricks.tga
+map_Kd tex/stone_bricks.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl MWO_double_chest_back_left
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/MWO_double_chest_back_left.tga
+map_Kd tex/MWO_double_chest_back_left.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl MWO_double_chest_back_right
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/MWO_double_chest_back_right.tga
+map_Kd tex/MWO_double_chest_back_right.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl crafting_table_side
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/crafting_table_side.tga
+map_Kd tex/crafting_table_side.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl crafting_table_front
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/crafting_table_front.tga
+map_Kd tex/crafting_table_front.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl furnace_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/furnace_top.tga
+map_Kd tex/furnace_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl white_wool
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/white_wool.tga
+map_Kd tex/white_wool.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl sugar_cane
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/sugar_cane.tga
+map_Kd tex/sugar_cane.tga
+map_d tex/sugar_cane.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl lily_pad
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/lily_pad_y.tga
+map_Kd tex/lily_pad_y.tga
+map_d tex/lily_pad_y.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl torch
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+Ke 0.901686 0.901686 0.901686
+# map_Ka tex/torch.tga
+map_Kd tex/torch.tga
+map_d tex/torch.tga
+map_Ke tex/torch.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl ladder
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/ladder.tga
+map_Kd tex/ladder.tga
+map_d tex/ladder.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl oak_trapdoor
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/oak_trapdoor.tga
+map_Kd tex/oak_trapdoor.tga
+map_d tex/oak_trapdoor.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl farmland_moist
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/farmland_moist.tga
+map_Kd tex/farmland_moist.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl farmland
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/farmland.tga
+map_Kd tex/farmland.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl wheat_stage7
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/wheat_stage7.tga
+map_Kd tex/wheat_stage7.tga
+map_d tex/wheat_stage7.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl redstone_torch
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+Ke 0.318794 0.318794 0.318794
+# map_Ka tex/redstone_torch.tga
+map_Kd tex/redstone_torch.tga
+map_d tex/redstone_torch.tga
+map_Ke tex/redstone_torch.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl pumpkin_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/pumpkin_top.tga
+map_Kd tex/pumpkin_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl netherrack
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/netherrack.tga
+map_Kd tex/netherrack.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl soul_sand
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/soul_sand.tga
+map_Kd tex/soul_sand.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl glowstone
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+Ke 1 1 1
+# map_Ka tex/glowstone.tga
+map_Kd tex/glowstone.tga
+map_Ke tex/glowstone.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl piston_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/piston_top.tga
+map_Kd tex/piston_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl piston_side
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/piston_side.tga
+map_Kd tex/piston_side.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl rail_corner
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/rail_corner.tga
+map_Kd tex/rail_corner.tga
+map_d tex/rail_corner.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl black_wool
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/black_wool.tga
+map_Kd tex/black_wool.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl gray_wool
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/gray_wool.tga
+map_Kd tex/gray_wool.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl redstone_torch_off
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/redstone_torch_off.tga
+map_Kd tex/redstone_torch_off.tga
+map_d tex/redstone_torch_off.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl birch_log
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/birch_log.tga
+map_Kd tex/birch_log.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl pumpkin_side
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/pumpkin_side.tga
+map_Kd tex/pumpkin_side.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl carved_pumpkin
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/carved_pumpkin.tga
+map_Kd tex/carved_pumpkin.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl rail
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/rail.tga
+map_Kd tex/rail.tga
+map_d tex/rail.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl red_wool
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/red_wool.tga
+map_Kd tex/red_wool.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl pink_wool
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/pink_wool.tga
+map_Kd tex/pink_wool.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl repeater
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/repeater.tga
+map_Kd tex/repeater.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl spruce_leaves
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/spruce_leaves_y.tga
+map_Kd tex/spruce_leaves_y.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl MW_bed_feet_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/MW_bed_feet_top.tga
+map_Kd tex/MW_bed_feet_top.tga
+map_d tex/MW_bed_feet_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl MW_bed_head_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/MW_bed_head_top.tga
+map_Kd tex/MW_bed_head_top.tga
+map_d tex/MW_bed_head_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl cauldron_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/cauldron_top.tga
+map_Kd tex/cauldron_top.tga
+map_d tex/cauldron_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl cauldron_inner
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/cauldron_inner.tga
+map_Kd tex/cauldron_inner.tga
+map_d tex/cauldron_inner.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl note_block
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/note_block.tga
+map_Kd tex/note_block.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl vine
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/vine_y.tga
+map_Kd tex/vine_y.tga
+map_d tex/vine_y.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl green_wool
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/green_wool.tga
+map_Kd tex/green_wool.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl lime_wool
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/lime_wool.tga
+map_Kd tex/lime_wool.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl glass_pane_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0.03 0.03 0.03
+# map_Ka tex/glass_pane_top.tga
+map_Kd tex/glass_pane_top.tga
+map_d tex/glass_pane_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl MW_bed_feet_end
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/MW_bed_feet_end.tga
+map_Kd tex/MW_bed_feet_end.tga
+map_d tex/MW_bed_feet_end.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl MW_bed_feet_side
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/MW_bed_feet_side.tga
+map_Kd tex/MW_bed_feet_side.tga
+map_d tex/MW_bed_feet_side.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl MW_bed_head_side
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/MW_bed_head_side.tga
+map_Kd tex/MW_bed_head_side.tga
+map_d tex/MW_bed_head_side.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl MW_bed_head_end
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/MW_bed_head_end.tga
+map_Kd tex/MW_bed_head_end.tga
+map_d tex/MW_bed_head_end.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl jungle_log
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/jungle_log.tga
+map_Kd tex/jungle_log.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl cauldron_side
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/cauldron_side.tga
+map_Kd tex/cauldron_side.tga
+map_d tex/cauldron_side.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl cauldron_bottom
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/cauldron_bottom.tga
+map_Kd tex/cauldron_bottom.tga
+map_d tex/cauldron_bottom.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl brewing_stand_base
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+Ke 0.0172133 0.0172133 0.0172133
+# map_Ka tex/brewing_stand_base.tga
+map_Kd tex/brewing_stand_base.tga
+map_d tex/brewing_stand_base.tga
+map_Ke tex/brewing_stand_base.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl brewing_stand
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+Ke 0.0172133 0.0172133 0.0172133
+# map_Ka tex/brewing_stand.tga
+map_Kd tex/brewing_stand.tga
+map_d tex/brewing_stand.tga
+map_Ke tex/brewing_stand.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl brown_wool
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/brown_wool.tga
+map_Kd tex/brown_wool.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl yellow_wool
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/yellow_wool.tga
+map_Kd tex/yellow_wool.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl powered_rail
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/powered_rail.tga
+map_Kd tex/powered_rail.tga
+map_d tex/powered_rail.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl redstone_dust_line0
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/redstone_dust_line0_y.tga
+map_Kd tex/redstone_dust_line0_y.tga
+map_d tex/redstone_dust_line0_y.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl redstone_dust_line1
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/redstone_dust_line1_y.tga
+map_Kd tex/redstone_dust_line1_y.tga
+map_d tex/redstone_dust_line1_y.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl enchanting_table_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/enchanting_table_top.tga
+map_Kd tex/enchanting_table_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl emerald_ore
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/emerald_ore.tga
+map_Kd tex/emerald_ore.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl blue_wool
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/blue_wool.tga
+map_Kd tex/blue_wool.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl light_blue_wool
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/light_blue_wool.tga
+map_Kd tex/light_blue_wool.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl powered_rail_on
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/powered_rail_on.tga
+map_Kd tex/powered_rail_on.tga
+map_d tex/powered_rail_on.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl redstone_dust_dot
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/redstone_dust_dot_y.tga
+map_Kd tex/redstone_dust_dot_y.tga
+map_d tex/redstone_dust_dot_y.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl enchanting_table_side
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/enchanting_table_side.tga
+map_Kd tex/enchanting_table_side.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl enchanting_table_bottom
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/enchanting_table_bottom.tga
+map_Kd tex/enchanting_table_bottom.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl birch_log_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/birch_log_top.tga
+map_Kd tex/birch_log_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl purple_wool
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/purple_wool.tga
+map_Kd tex/purple_wool.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl magenta_wool
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/magenta_wool.tga
+map_Kd tex/magenta_wool.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl jungle_leaves
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/jungle_leaves_y.tga
+map_Kd tex/jungle_leaves_y.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl spruce_planks
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/spruce_planks.tga
+map_Kd tex/spruce_planks.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl carrots_stage3
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/carrots_stage3.tga
+map_Kd tex/carrots_stage3.tga
+map_d tex/carrots_stage3.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl potatoes_stage2
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/potatoes_stage2.tga
+map_Kd tex/potatoes_stage2.tga
+map_d tex/potatoes_stage2.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl potatoes_stage3
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/potatoes_stage3.tga
+map_Kd tex/potatoes_stage3.tga
+map_d tex/potatoes_stage3.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl cyan_wool
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/cyan_wool.tga
+map_Kd tex/cyan_wool.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl orange_wool
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/orange_wool.tga
+map_Kd tex/orange_wool.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl birch_planks
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/birch_planks.tga
+map_Kd tex/birch_planks.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl anvil
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/anvil.tga
+map_Kd tex/anvil.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl chipped_anvil_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/chipped_anvil_top.tga
+map_Kd tex/chipped_anvil_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl MWO_ender_chest_latch
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+Ke 0.318794 0.318794 0.318794
+# map_Ka tex/MWO_ender_chest_latch.tga
+map_Kd tex/MWO_ender_chest_latch.tga
+map_Ke tex/MWO_ender_chest_latch.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl MWO_ender_chest_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+Ke 0.318794 0.318794 0.318794
+# map_Ka tex/MWO_ender_chest_top.tga
+map_Kd tex/MWO_ender_chest_top.tga
+map_Ke tex/MWO_ender_chest_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl MWO_ender_chest_side
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+Ke 0.318794 0.318794 0.318794
+# map_Ka tex/MWO_ender_chest_side.tga
+map_Kd tex/MWO_ender_chest_side.tga
+map_Ke tex/MWO_ender_chest_side.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl MWO_ender_chest_front
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+Ke 0.318794 0.318794 0.318794
+# map_Ka tex/MWO_ender_chest_front.tga
+map_Kd tex/MWO_ender_chest_front.tga
+map_Ke tex/MWO_ender_chest_front.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl birch_leaves
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/birch_leaves_y.tga
+map_Kd tex/birch_leaves_y.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl water_still
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0.03 0.03 0.03
+# map_Ka tex/water_still_y.tga
+map_Kd tex/water_still_y.tga
+map_d tex/water_still_y.tga
+# illum 4
+# d 0.535
+# Tr 0.465
+# Tf 0.465 0.465 0.465
+
+newmtl light_gray_wool
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/light_gray_wool.tga
+map_Kd tex/light_gray_wool.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl nether_wart_stage2
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/nether_wart_stage2.tga
+map_Kd tex/nether_wart_stage2.tga
+map_d tex/nether_wart_stage2.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl anvil_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/anvil_top.tga
+map_Kd tex/anvil_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl damaged_anvil_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/damaged_anvil_top.tga
+map_Kd tex/damaged_anvil_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl MWO_double_chest_top_left
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/MWO_double_chest_top_left.tga
+map_Kd tex/MWO_double_chest_top_left.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl MWO_double_chest_top_right
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/MWO_double_chest_top_right.tga
+map_Kd tex/MWO_double_chest_top_right.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl beacon
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0.03 0.03 0.03
+Ke 1 1 1
+# map_Ka tex/beacon.tga
+map_Kd tex/beacon.tga
+map_d tex/beacon.tga
+map_Ke tex/beacon.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl comparator
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/comparator.tga
+map_Kd tex/comparator.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl comparator_on
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/comparator_on.tga
+map_Kd tex/comparator_on.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl MWO_redstone_dust_angled
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/MWO_redstone_dust_angled.tga
+map_Kd tex/MWO_redstone_dust_angled.tga
+map_d tex/MWO_redstone_dust_angled.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl MWO_redstone_dust_three_way
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/MWO_redstone_dust_three_way.tga
+map_Kd tex/MWO_redstone_dust_three_way.tga
+map_d tex/MWO_redstone_dust_three_way.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl dropper_front
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/dropper_front.tga
+map_Kd tex/dropper_front.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl hay_block_side
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/hay_block_side.tga
+map_Kd tex/hay_block_side.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl hay_block_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/hay_block_top.tga
+map_Kd tex/hay_block_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl hopper_inside
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/hopper_inside.tga
+map_Kd tex/hopper_inside.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl hopper_outside
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/hopper_outside.tga
+map_Kd tex/hopper_outside.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl hopper_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/hopper_top.tga
+map_Kd tex/hopper_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl redstone_block
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/redstone_block.tga
+map_Kd tex/redstone_block.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl quartz_block_side
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/quartz_block_side.tga
+map_Kd tex/quartz_block_side.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl quartz_block_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/quartz_block_top.tga
+map_Kd tex/quartz_block_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl activator_rail_on
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/activator_rail_on.tga
+map_Kd tex/activator_rail_on.tga
+map_d tex/activator_rail_on.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl podzol_side
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/podzol_side.tga
+map_Kd tex/podzol_side.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl podzol_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/podzol_top.tga
+map_Kd tex/podzol_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl sunflower_back
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/sunflower_back.tga
+map_Kd tex/sunflower_back.tga
+map_d tex/sunflower_back.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl sunflower_front
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/sunflower_front.tga
+map_Kd tex/sunflower_front.tga
+map_d tex/sunflower_front.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl sunflower_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/sunflower_top.tga
+map_Kd tex/sunflower_top.tga
+map_d tex/sunflower_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl lilac_bottom
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/lilac_bottom.tga
+map_Kd tex/lilac_bottom.tga
+map_d tex/lilac_bottom.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl lilac_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/lilac_top.tga
+map_Kd tex/lilac_top.tga
+map_d tex/lilac_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl tall_grass_bottom
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/tall_grass_bottom_y.tga
+map_Kd tex/tall_grass_bottom_y.tga
+map_d tex/tall_grass_bottom_y.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl tall_grass_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/tall_grass_top_y.tga
+map_Kd tex/tall_grass_top_y.tga
+map_d tex/tall_grass_top_y.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl rose_bush_bottom
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/rose_bush_bottom.tga
+map_Kd tex/rose_bush_bottom.tga
+map_d tex/rose_bush_bottom.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl rose_bush_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/rose_bush_top.tga
+map_Kd tex/rose_bush_top.tga
+map_d tex/rose_bush_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl peony_bottom
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/peony_bottom.tga
+map_Kd tex/peony_bottom.tga
+map_d tex/peony_bottom.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl peony_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/peony_top.tga
+map_Kd tex/peony_top.tga
+map_d tex/peony_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl azure_bluet
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/azure_bluet.tga
+map_Kd tex/azure_bluet.tga
+map_d tex/azure_bluet.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl oxeye_daisy
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/oxeye_daisy.tga
+map_Kd tex/oxeye_daisy.tga
+map_d tex/oxeye_daisy.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl dark_oak_leaves
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/dark_oak_leaves_y.tga
+map_Kd tex/dark_oak_leaves_y.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl dark_oak_log
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/dark_oak_log.tga
+map_Kd tex/dark_oak_log.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl dark_oak_log_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/dark_oak_log_top.tga
+map_Kd tex/dark_oak_log_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl white_stained_glass
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0.03 0.03 0.03
+# map_Ka tex/white_stained_glass.tga
+map_Kd tex/white_stained_glass.tga
+map_d tex/white_stained_glass.tga
+# illum 4
+# d 0.5
+# Tr 0.5
+# Tf 0.5 0.5 0.5
+
+newmtl light_blue_stained_glass
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0.03 0.03 0.03
+# map_Ka tex/light_blue_stained_glass.tga
+map_Kd tex/light_blue_stained_glass.tga
+map_d tex/light_blue_stained_glass.tga
+# illum 4
+# d 0.5
+# Tr 0.5
+# Tf 0.5 0.5 0.5
+
+newmtl black_stained_glass
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0.03 0.03 0.03
+# map_Ka tex/black_stained_glass.tga
+map_Kd tex/black_stained_glass.tga
+map_d tex/black_stained_glass.tga
+# illum 4
+# d 0.5
+# Tr 0.5
+# Tf 0.5 0.5 0.5
+
+newmtl white_stained_glass_pane_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0.03 0.03 0.03
+# map_Ka tex/white_stained_glass_pane_top.tga
+map_Kd tex/white_stained_glass_pane_top.tga
+map_d tex/white_stained_glass_pane_top.tga
+# illum 4
+# d 0.5
+# Tr 0.5
+# Tf 0.5 0.5 0.5
+
+newmtl light_blue_stained_glass_pane_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0.03 0.03 0.03
+# map_Ka tex/light_blue_stained_glass_pane_top.tga
+map_Kd tex/light_blue_stained_glass_pane_top.tga
+map_d tex/light_blue_stained_glass_pane_top.tga
+# illum 4
+# d 0.5
+# Tr 0.5
+# Tf 0.5 0.5 0.5
+
+newmtl black_stained_glass_pane_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0.03 0.03 0.03
+# map_Ka tex/black_stained_glass_pane_top.tga
+map_Kd tex/black_stained_glass_pane_top.tga
+map_d tex/black_stained_glass_pane_top.tga
+# illum 4
+# d 0.5
+# Tr 0.5
+# Tf 0.5 0.5 0.5
+
+newmtl dark_oak_planks
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/dark_oak_planks.tga
+map_Kd tex/dark_oak_planks.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl andesite
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/andesite.tga
+map_Kd tex/andesite.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl diorite
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/diorite.tga
+map_Kd tex/diorite.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl polished_diorite
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/polished_diorite.tga
+map_Kd tex/polished_diorite.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl granite
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/granite.tga
+map_Kd tex/granite.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl sea_lantern
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+Ke 1 1 1
+# map_Ka tex/sea_lantern.tga
+map_Kd tex/sea_lantern.tga
+map_Ke tex/sea_lantern.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl spruce_door_bottom
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/spruce_door_bottom.tga
+map_Kd tex/spruce_door_bottom.tga
+map_d tex/spruce_door_bottom.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl spruce_door_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/spruce_door_top.tga
+map_Kd tex/spruce_door_top.tga
+map_d tex/spruce_door_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl dark_oak_door_bottom
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/dark_oak_door_bottom.tga
+map_Kd tex/dark_oak_door_bottom.tga
+map_d tex/dark_oak_door_bottom.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl dark_oak_door_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/dark_oak_door_top.tga
+map_Kd tex/dark_oak_door_top.tga
+map_d tex/dark_oak_door_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl smooth_stone
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/smooth_stone.tga
+map_Kd tex/smooth_stone.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl smooth_stone_slab_side
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/smooth_stone_slab_side.tga
+map_Kd tex/smooth_stone_slab_side.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl end_rod
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+Ke 0.901686 0.901686 0.901686
+# map_Ka tex/end_rod.tga
+map_Kd tex/end_rod.tga
+map_Ke tex/end_rod.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl beetroots_stage3
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/beetroots_stage3.tga
+map_Kd tex/beetroots_stage3.tga
+map_d tex/beetroots_stage3.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl dirt_path_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/dirt_path_top.tga
+map_Kd tex/dirt_path_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl dirt_path_side
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/dirt_path_side.tga
+map_Kd tex/dirt_path_side.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl water_overlay
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0.03 0.03 0.03
+# map_Ka tex/water_overlay_y.tga
+map_Kd tex/water_overlay_y.tga
+map_d tex/water_overlay_y.tga
+# illum 4
+# d 0.535
+# Tr 0.465
+# Tf 0.465 0.465 0.465
+
+newmtl magma
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+Ke 0.0894427 0.0894427 0.0894427
+# map_Ka tex/magma.tga
+map_Kd tex/magma.tga
+map_Ke tex/magma.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl MWO_redstone_dust_four_way
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/MWO_redstone_dust_four_way.tga
+map_Kd tex/MWO_redstone_dust_four_way.tga
+map_d tex/MWO_redstone_dust_four_way.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl MWO_chest_latch
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/MWO_chest_latch.tga
+map_Kd tex/MWO_chest_latch.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl water_flow
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0.03 0.03 0.03
+# map_Ka tex/water_flow_y.tga
+map_Kd tex/water_flow_y.tga
+map_d tex/water_flow_y.tga
+# illum 4
+# d 0.535
+# Tr 0.465
+# Tf 0.465 0.465 0.465
+
+newmtl MWO_redstone_dust_line0_off
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/MWO_redstone_dust_line0_off.tga
+map_Kd tex/MWO_redstone_dust_line0_off.tga
+map_d tex/MWO_redstone_dust_line0_off.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl MWO_redstone_dust_line1_off
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/MWO_redstone_dust_line1_off.tga
+map_Kd tex/MWO_redstone_dust_line1_off.tga
+map_d tex/MWO_redstone_dust_line1_off.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl MWO_redstone_dust_dot_off
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/MWO_redstone_dust_dot_off.tga
+map_Kd tex/MWO_redstone_dust_dot_off.tga
+map_d tex/MWO_redstone_dust_dot_off.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl MWO_redstone_dust_angled_off
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/MWO_redstone_dust_angled_off.tga
+map_Kd tex/MWO_redstone_dust_angled_off.tga
+map_d tex/MWO_redstone_dust_angled_off.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl MWO_redstone_dust_three_way_off
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/MWO_redstone_dust_three_way_off.tga
+map_Kd tex/MWO_redstone_dust_three_way_off.tga
+map_d tex/MWO_redstone_dust_three_way_off.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl MWO_redstone_dust_four_way_off
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/MWO_redstone_dust_four_way_off.tga
+map_Kd tex/MWO_redstone_dust_four_way_off.tga
+map_d tex/MWO_redstone_dust_four_way_off.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl orange_shulker_box
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/orange_shulker_box.tga
+map_Kd tex/orange_shulker_box.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl yellow_shulker_box
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/yellow_shulker_box.tga
+map_Kd tex/yellow_shulker_box.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl lime_shulker_box
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/lime_shulker_box.tga
+map_Kd tex/lime_shulker_box.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl purple_shulker_box
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/purple_shulker_box.tga
+map_Kd tex/purple_shulker_box.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl red_shulker_box
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/red_shulker_box.tga
+map_Kd tex/red_shulker_box.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl white_concrete
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/white_concrete.tga
+map_Kd tex/white_concrete.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl gray_concrete
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/gray_concrete.tga
+map_Kd tex/gray_concrete.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl purple_concrete
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/purple_concrete.tga
+map_Kd tex/purple_concrete.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl red_concrete
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/red_concrete.tga
+map_Kd tex/red_concrete.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl shulker_side_orange
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/shulker_side_orange.tga
+map_Kd tex/shulker_side_orange.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl shulker_side_yellow
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/shulker_side_yellow.tga
+map_Kd tex/shulker_side_yellow.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl shulker_side_lime
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/shulker_side_lime.tga
+map_Kd tex/shulker_side_lime.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl shulker_side_purple
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/shulker_side_purple.tga
+map_Kd tex/shulker_side_purple.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl shulker_side_red
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/shulker_side_red.tga
+map_Kd tex/shulker_side_red.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl shulker_bottom_purple
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/shulker_bottom_purple.tga
+map_Kd tex/shulker_bottom_purple.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl observer_front
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/observer_front.tga
+map_Kd tex/observer_front.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl observer_side
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/observer_side.tga
+map_Kd tex/observer_side.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl observer_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/observer_top.tga
+map_Kd tex/observer_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl tall_seagrass_bottom
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/tall_seagrass_bottom.tga
+map_Kd tex/tall_seagrass_bottom.tga
+map_d tex/tall_seagrass_bottom.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl tall_seagrass_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/tall_seagrass_top.tga
+map_Kd tex/tall_seagrass_top.tga
+map_d tex/tall_seagrass_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl stripped_spruce_log
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/stripped_spruce_log.tga
+map_Kd tex/stripped_spruce_log.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl stripped_birch_log
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/stripped_birch_log.tga
+map_Kd tex/stripped_birch_log.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl stripped_dark_oak_log
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/stripped_dark_oak_log.tga
+map_Kd tex/stripped_dark_oak_log.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl stripped_spruce_log_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/stripped_spruce_log_top.tga
+map_Kd tex/stripped_spruce_log_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl stripped_birch_log_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/stripped_birch_log_top.tga
+map_Kd tex/stripped_birch_log_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl stripped_dark_oak_log_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/stripped_dark_oak_log_top.tga
+map_Kd tex/stripped_dark_oak_log_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl spruce_trapdoor
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/spruce_trapdoor.tga
+map_Kd tex/spruce_trapdoor.tga
+map_d tex/spruce_trapdoor.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl dark_oak_trapdoor
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/dark_oak_trapdoor.tga
+map_Kd tex/dark_oak_trapdoor.tga
+map_d tex/dark_oak_trapdoor.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl tube_coral
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/tube_coral.tga
+map_Kd tex/tube_coral.tga
+map_d tex/tube_coral.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl brain_coral_fan
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/brain_coral_fan.tga
+map_Kd tex/brain_coral_fan.tga
+map_d tex/brain_coral_fan.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl bubble_coral_fan
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/bubble_coral_fan.tga
+map_Kd tex/bubble_coral_fan.tga
+map_d tex/bubble_coral_fan.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl fire_coral_fan
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/fire_coral_fan.tga
+map_Kd tex/fire_coral_fan.tga
+map_d tex/fire_coral_fan.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl horn_coral_fan
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/horn_coral_fan.tga
+map_Kd tex/horn_coral_fan.tga
+map_d tex/horn_coral_fan.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl cornflower
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/cornflower.tga
+map_Kd tex/cornflower.tga
+map_d tex/cornflower.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl lantern
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+Ke 1 1 1
+# map_Ka tex/lantern.tga
+map_Kd tex/lantern.tga
+map_d tex/lantern.tga
+map_Ke tex/lantern.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl sweet_berry_bush_stage0
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/sweet_berry_bush_stage0.tga
+map_Kd tex/sweet_berry_bush_stage0.tga
+map_d tex/sweet_berry_bush_stage0.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl sweet_berry_bush_stage3
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/sweet_berry_bush_stage3.tga
+map_Kd tex/sweet_berry_bush_stage3.tga
+map_d tex/sweet_berry_bush_stage3.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl barrel_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/barrel_top.tga
+map_Kd tex/barrel_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl barrel_side
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/barrel_side.tga
+map_Kd tex/barrel_side.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl barrel_bottom
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/barrel_bottom.tga
+map_Kd tex/barrel_bottom.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl composter_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/composter_top.tga
+map_Kd tex/composter_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl composter_side
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/composter_side.tga
+map_Kd tex/composter_side.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl composter_bottom
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/composter_bottom.tga
+map_Kd tex/composter_bottom.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl campfire_fire
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/campfire_fire.tga
+map_Kd tex/campfire_fire.tga
+map_d tex/campfire_fire.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl campfire_log
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/campfire_log.tga
+map_Kd tex/campfire_log.tga
+map_d tex/campfire_log.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl campfire_log_lit
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+Ke 1 1 1
+# map_Ka tex/campfire_log_lit.tga
+map_Kd tex/campfire_log_lit.tga
+map_d tex/campfire_log_lit.tga
+map_Ke tex/campfire_log_lit.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl grindstone_side
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/grindstone_side.tga
+map_Kd tex/grindstone_side.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl grindstone_pivot
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/grindstone_pivot.tga
+map_Kd tex/grindstone_pivot.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl grindstone_round
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/grindstone_round.tga
+map_Kd tex/grindstone_round.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl lectern_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/lectern_top.tga
+map_Kd tex/lectern_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl lectern_sides
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/lectern_sides.tga
+map_Kd tex/lectern_sides.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl lectern_base
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/lectern_base.tga
+map_Kd tex/lectern_base.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl lectern_front
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/lectern_front.tga
+map_Kd tex/lectern_front.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl scaffolding_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/scaffolding_top.tga
+map_Kd tex/scaffolding_top.tga
+map_d tex/scaffolding_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl scaffolding_side
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/scaffolding_side.tga
+map_Kd tex/scaffolding_side.tga
+map_d tex/scaffolding_side.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl scaffolding_bottom
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/scaffolding_bottom.tga
+map_Kd tex/scaffolding_bottom.tga
+map_d tex/scaffolding_bottom.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl smithing_table_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/smithing_table_top.tga
+map_Kd tex/smithing_table_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl smithing_table_side
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/smithing_table_side.tga
+map_Kd tex/smithing_table_side.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl smithing_table_front
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/smithing_table_front.tga
+map_Kd tex/smithing_table_front.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl stonecutter_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/stonecutter_top.tga
+map_Kd tex/stonecutter_top.tga
+map_d tex/stonecutter_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl stonecutter_side
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/stonecutter_side.tga
+map_Kd tex/stonecutter_side.tga
+map_d tex/stonecutter_side.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl stonecutter_saw
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/stonecutter_saw.tga
+map_Kd tex/stonecutter_saw.tga
+map_d tex/stonecutter_saw.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl bee_nest_bottom
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/bee_nest_bottom.tga
+map_Kd tex/bee_nest_bottom.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl bee_nest_front
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/bee_nest_front.tga
+map_Kd tex/bee_nest_front.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl bee_nest_front_honey
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/bee_nest_front_honey.tga
+map_Kd tex/bee_nest_front_honey.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl bee_nest_side
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/bee_nest_side.tga
+map_Kd tex/bee_nest_side.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl beehive_end
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/beehive_end.tga
+map_Kd tex/beehive_end.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl beehive_front
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/beehive_front.tga
+map_Kd tex/beehive_front.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl quartz_bricks
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/quartz_bricks.tga
+map_Kd tex/quartz_bricks.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl warped_planks
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/warped_planks.tga
+map_Kd tex/warped_planks.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl shroomlight
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+Ke 1 1 1
+# map_Ka tex/shroomlight.tga
+map_Kd tex/shroomlight.tga
+map_Ke tex/shroomlight.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl iron_chain
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/iron_chain.tga
+map_Kd tex/iron_chain.tga
+map_d tex/iron_chain.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl candle
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/candle.tga
+map_Kd tex/candle.tga
+map_d tex/candle.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl candle_lit
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+Ke 0.252982 0.252982 0.252982
+# map_Ka tex/candle_lit.tga
+map_Kd tex/candle_lit.tga
+map_d tex/candle_lit.tga
+map_Ke tex/candle_lit.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl amethyst_block
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/amethyst_block.tga
+map_Kd tex/amethyst_block.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl calcite
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/calcite.tga
+map_Kd tex/calcite.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl copper_ore
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/copper_ore.tga
+map_Kd tex/copper_ore.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl azalea_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/azalea_top.tga
+map_Kd tex/azalea_top.tga
+map_d tex/azalea_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl flowering_azalea_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/flowering_azalea_top.tga
+map_Kd tex/flowering_azalea_top.tga
+map_d tex/flowering_azalea_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl azalea_side
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/azalea_side.tga
+map_Kd tex/azalea_side.tga
+map_d tex/azalea_side.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl flowering_azalea_side
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/flowering_azalea_side.tga
+map_Kd tex/flowering_azalea_side.tga
+map_d tex/flowering_azalea_side.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl azalea_plant
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/azalea_plant.tga
+map_Kd tex/azalea_plant.tga
+map_d tex/azalea_plant.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl azalea_leaves
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/azalea_leaves.tga
+map_Kd tex/azalea_leaves.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl flowering_azalea_leaves
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/flowering_azalea_leaves.tga
+map_Kd tex/flowering_azalea_leaves.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl moss_block
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/moss_block.tga
+map_Kd tex/moss_block.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl big_dripleaf_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/big_dripleaf_top.tga
+map_Kd tex/big_dripleaf_top.tga
+map_d tex/big_dripleaf_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl big_dripleaf_side
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/big_dripleaf_side.tga
+map_Kd tex/big_dripleaf_side.tga
+map_d tex/big_dripleaf_side.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl big_dripleaf_tip
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/big_dripleaf_tip.tga
+map_Kd tex/big_dripleaf_tip.tga
+map_d tex/big_dripleaf_tip.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl big_dripleaf_stem
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/big_dripleaf_stem.tga
+map_Kd tex/big_dripleaf_stem.tga
+map_d tex/big_dripleaf_stem.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl small_dripleaf_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/small_dripleaf_top.tga
+map_Kd tex/small_dripleaf_top.tga
+map_d tex/small_dripleaf_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl small_dripleaf_side
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/small_dripleaf_side.tga
+map_Kd tex/small_dripleaf_side.tga
+map_d tex/small_dripleaf_side.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl small_dripleaf_stem_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/small_dripleaf_stem_top.tga
+map_Kd tex/small_dripleaf_stem_top.tga
+map_d tex/small_dripleaf_stem_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl small_dripleaf_stem_bottom
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/small_dripleaf_stem_bottom.tga
+map_Kd tex/small_dripleaf_stem_bottom.tga
+map_d tex/small_dripleaf_stem_bottom.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl rooted_dirt
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/rooted_dirt.tga
+map_Kd tex/rooted_dirt.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl glow_lichen
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+Ke 0.318794 0.318794 0.318794
+# map_Ka tex/glow_lichen.tga
+map_Kd tex/glow_lichen.tga
+map_d tex/glow_lichen.tga
+map_Ke tex/glow_lichen.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl deepslate_tiles
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/deepslate_tiles.tga
+map_Kd tex/deepslate_tiles.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl mangrove_door_bottom
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/mangrove_door_bottom.tga
+map_Kd tex/mangrove_door_bottom.tga
+map_d tex/mangrove_door_bottom.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl mangrove_door_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/mangrove_door_top.tga
+map_Kd tex/mangrove_door_top.tga
+map_d tex/mangrove_door_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl mangrove_leaves
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/mangrove_leaves_y.tga
+map_Kd tex/mangrove_leaves_y.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl mangrove_planks
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/mangrove_planks.tga
+map_Kd tex/mangrove_planks.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl mangrove_roots_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/mangrove_roots_top.tga
+map_Kd tex/mangrove_roots_top.tga
+map_d tex/mangrove_roots_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl mangrove_roots_side
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/mangrove_roots_side.tga
+map_Kd tex/mangrove_roots_side.tga
+map_d tex/mangrove_roots_side.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl mangrove_trapdoor
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/mangrove_trapdoor.tga
+map_Kd tex/mangrove_trapdoor.tga
+map_d tex/mangrove_trapdoor.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl mud
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/mud.tga
+map_Kd tex/mud.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl mud_bricks
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/mud_bricks.tga
+map_Kd tex/mud_bricks.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl packed_mud
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/packed_mud.tga
+map_Kd tex/packed_mud.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl pink_petals
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/pink_petals.tga
+map_Kd tex/pink_petals.tga
+map_d tex/pink_petals.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl pink_petals_stem
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/pink_petals_stem.tga
+map_Kd tex/pink_petals_stem.tga
+map_d tex/pink_petals_stem.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl bamboo_planks
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/bamboo_planks.tga
+map_Kd tex/bamboo_planks.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl chiseled_bookshelf_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/chiseled_bookshelf_top.tga
+map_Kd tex/chiseled_bookshelf_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl chiseled_bookshelf_side
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/chiseled_bookshelf_side.tga
+map_Kd tex/chiseled_bookshelf_side.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl chiseled_bookshelf_empty
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/chiseled_bookshelf_empty.tga
+map_Kd tex/chiseled_bookshelf_empty.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl copper_bulb_lit
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+Ke 1 1 1
+# map_Ka tex/copper_bulb_lit.tga
+map_Kd tex/copper_bulb_lit.tga
+map_Ke tex/copper_bulb_lit.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl crafter_bottom
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/crafter_bottom.tga
+map_Kd tex/crafter_bottom.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl crafter_east
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/crafter_east.tga
+map_Kd tex/crafter_east.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl crafter_north
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/crafter_north.tga
+map_Kd tex/crafter_north.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl crafter_south
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/crafter_south.tga
+map_Kd tex/crafter_south.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl crafter_top
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/crafter_top.tga
+map_Kd tex/crafter_top.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl crafter_west
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/crafter_west.tga
+map_Kd tex/crafter_west.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl pale_oak_planks
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/pale_oak_planks.tga
+map_Kd tex/pale_oak_planks.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl pale_oak_trapdoor
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/pale_oak_trapdoor.tga
+map_Kd tex/pale_oak_trapdoor.tga
+map_d tex/pale_oak_trapdoor.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl cactus_flower
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/cactus_flower.tga
+map_Kd tex/cactus_flower.tga
+map_d tex/cactus_flower.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl firefly_bush
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/firefly_bush.tga
+map_Kd tex/firefly_bush.tga
+map_d tex/firefly_bush.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl leaf_litter
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/leaf_litter_y.tga
+map_Kd tex/leaf_litter_y.tga
+map_d tex/leaf_litter_y.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl wildflowers
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/wildflowers.tga
+map_Kd tex/wildflowers.tga
+map_d tex/wildflowers.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl wildflowers_stem
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/wildflowers_stem.tga
+map_Kd tex/wildflowers_stem.tga
+map_d tex/wildflowers_stem.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl weathered_lightning_rod
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/weathered_lightning_rod.tga
+map_Kd tex/weathered_lightning_rod.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl MWO_pale_oak_shelf_front
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/MWO_pale_oak_shelf_front.tga
+map_Kd tex/MWO_pale_oak_shelf_front.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl MWO_pale_oak_shelf_back
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/MWO_pale_oak_shelf_back.tga
+map_Kd tex/MWO_pale_oak_shelf_back.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl MWO_spruce_shelf_front
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/MWO_spruce_shelf_front.tga
+map_Kd tex/MWO_spruce_shelf_front.tga
+# illum 2
+# d 1
+# Tr 0
+
+newmtl MWO_spruce_shelf_back
+# Ns 0
+# Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+# map_Ka tex/MWO_spruce_shelf_back.tga
+map_Kd tex/MWO_spruce_shelf_back.tga
+# illum 2
+# d 1
+# Tr 0

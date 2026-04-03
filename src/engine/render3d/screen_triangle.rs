@@ -1,3 +1,6 @@
+use crate::{engine::render3d::shader::VertexOut, mafs::Vec2};
+
+#[derive(Debug, Clone)]
 pub struct ScreenTriangle {
     pub v0: VertexOut,
     pub v1: VertexOut,

@@ -16,7 +16,7 @@ impl FragmentShader for MtlTexturedFragmentShader {
         if input.material_texture.is_none() {
             return Some(Vec3::new(1.0, 0.0, 1.0)); // magenta for missing texture
         }
-        let uv_clamped = input.uv.clamp(Vec2::new(0.0, 0.0), Vec2::new(1.0, 1.0));
+        let uv_clamped = Vec2::new(input.uv.x.fract(), input.uv.y.fract());
 
         let color = input.material_texture.as_ref().unwrap().uv(uv_clamped);
 

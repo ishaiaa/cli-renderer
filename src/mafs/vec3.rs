@@ -9,30 +9,37 @@ pub struct Vec3 {
 }
 
 impl Vec3 {
+    #[inline(always)]
     pub fn new(x: f32, y: f32, z: f32) -> Self {
         Self {x,y,z}
     }
 
+    #[inline(always)]
     pub fn zero() -> Self {
         Self {x:0.0, y:0.0, z:0.0}
     }
 
+    #[inline(always)]
     pub fn from_vec2(v: Vec2, z: f32) -> Self {
         Self {x:v.x, y:v.y, z}
     }
 
+    #[inline(always)]
     pub fn to_vec2(self) -> Vec2 {
         Vec2::new(self.x, self.y)
     }
 
+    #[inline(always)]
     pub fn from_vec4(v: Vec4) -> Self {
         Self {x:v.x, y:v.y, z:v.z}
     }
 
+    #[inline(always)]
     pub fn to_vec4(self, w: f32) -> Vec4 {
         Vec4::new(self.x, self.y, self.z, w)
     }
 
+    #[inline(always)]
     pub fn min(a: Vec3, b: Vec3) -> Vec3 {
         Vec3::new(
             a.x.min(b.x),
@@ -41,6 +48,7 @@ impl Vec3 {
         )
     }
 
+    #[inline(always)]
     pub fn max(a: Vec3, b: Vec3) -> Vec3 {
         Vec3::new(
             a.x.max(b.x),
@@ -49,10 +57,12 @@ impl Vec3 {
         )
     }
 
+    #[inline(always)]
     pub fn dot(self, other: Vec3) -> f32 {
         self.x * other.x + self.y * other.y + self.z * other.z
     }
 
+    #[inline(always)]
     pub fn cross(self, other: Vec3) -> Vec3 {
         Vec3::new(
             self.y*other.z - self.z*other.y,
@@ -61,10 +71,12 @@ impl Vec3 {
         )
     }
 
+    #[inline(always)]
     pub fn length(self) -> f32 {
         (self.x * self.x + self.y * self.y + self.z * self.z).sqrt()
     }
 
+    #[inline(always)]
     pub fn normalize(self) -> Vec3 {
         let len = self.length();
 
@@ -74,10 +86,12 @@ impl Vec3 {
         self / len
     }
 
+    #[inline(always)]
     pub fn abs(self) -> Vec3 {
         Vec3::new(self.x.abs(), self.y.abs(), self.z.abs())
     }
 
+    #[inline(always)]
     pub fn lerp(self, other: Vec3, t: f32) -> Vec3 {
         self * (1.0 - t) + other * t
     }
@@ -87,6 +101,7 @@ impl Vec3 {
 impl Add for Vec3 {
     type Output = Self;
 
+    #[inline(always)]
     fn add(self, other: Self) -> Self {
         Self {
             x: self.x + other.x,
@@ -100,6 +115,7 @@ impl Add for Vec3 {
 impl Sub for Vec3 {
     type Output = Self;
 
+    #[inline(always)]
     fn sub(self, other: Self) -> Self {
         Self {
             x: self.x - other.x,
@@ -112,6 +128,7 @@ impl Sub for Vec3 {
 impl Mul<f32> for Vec3 {
     type Output = Self;
 
+    #[inline(always)]
     fn mul(self, scalar: f32) -> Self {
         Self {
             x: self.x * scalar,
@@ -125,6 +142,7 @@ impl Mul<f32> for Vec3 {
 impl Mul for Vec3 {
     type Output = Self;
 
+    #[inline(always)]
     fn mul(self, other: Self) -> Self {
         Self {
             x: self.x * other.x,
@@ -137,6 +155,7 @@ impl Mul for Vec3 {
 impl Div<f32> for Vec3 {
     type Output = Self;
 
+    #[inline(always)]
     fn div(self, scalar: f32) -> Self {
         Self {
             x: self.x / scalar,
@@ -149,6 +168,7 @@ impl Div<f32> for Vec3 {
 impl Div for Vec3 {
     type Output = Self;
 
+    #[inline(always)]
     fn div(self, other: Self) -> Self {
         Self {
             x: self.x / other.x,
@@ -161,6 +181,7 @@ impl Div for Vec3 {
 impl Neg for Vec3 {
     type Output = Self;
 
+    #[inline(always)]
     fn neg(self) -> Self {
         Self {
             x: -self.x,

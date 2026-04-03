@@ -8,30 +8,37 @@ pub struct Vec2 {
 }
 
 impl Vec2 {
+    #[inline(always)]
     pub fn new(x: f32, y: f32) -> Self {
         Self {x,y}
     }
 
+    #[inline(always)]
     pub fn zero() -> Self {
         Self {x:0.0, y:0.0}
     }
 
+    #[inline(always)]
     pub fn from_vec3(v: Vec3) -> Self {
         Self {x:v.x, y:v.y}
     }
 
+    #[inline(always)]
     pub fn to_vec3(self, z: f32) -> Vec3 {
         Vec3::new(self.x, self.y, z)
     }
 
+    #[inline(always)]
     pub fn from_vec4(v: Vec4) -> Self {
         Self {x:v.x, y:v.y}
     }
 
+    #[inline(always)]
     pub fn to_vec4(self, z: f32, w: f32) -> Vec4 {
         Vec4::new(self.x, self.y, z, w)
     }
 
+    #[inline(always)]
     pub fn min(a: Vec2, b: Vec2) -> Vec2 {
         Vec2::new(
             a.x.min(b.x),
@@ -39,6 +46,7 @@ impl Vec2 {
         )
     }
 
+    #[inline(always)]
     pub fn max(a: Vec2, b: Vec2) -> Vec2 {
         Vec2::new(
             a.x.max(b.x),
@@ -46,18 +54,22 @@ impl Vec2 {
         )
     }
 
+    #[inline(always)]
     pub fn dot(self, other: Vec2) -> f32 {
         self.x * other.x + self.y * other.y
     }
 
+    #[inline(always)]
     pub fn cross(self, other: Vec2) -> f32 {
         self.x*other.y - self.y*other.x
     }
 
+    #[inline(always)]
     pub fn length(self) -> f32 {
         (self.x * self.x + self.y * self.y).sqrt()
     }
 
+    #[inline(always)]
     pub fn normalize(self) -> Vec2 {
         let len = self.length();
         if len < 1e-6 {
@@ -66,10 +78,12 @@ impl Vec2 {
         self / len
     }
 
+    #[inline(always)]
     pub fn lerp(self, other: Vec2, t: f32) -> Vec2 {
         self * (1.0 - t) + other * t
     }
 
+    #[inline(always)]
     pub fn clamp(self, min: Vec2, max: Vec2) -> Vec2 {
         Vec2::new(
             self.x.max(min.x).min(max.x),
@@ -82,6 +96,7 @@ impl Vec2 {
 impl Add for Vec2 {
     type Output = Self;
 
+    #[inline(always)]
     fn add(self, other: Self) -> Self {
         Self {
             x: self.x + other.x,
@@ -94,6 +109,7 @@ impl Add for Vec2 {
 impl Sub for Vec2 {
     type Output = Self;
 
+    #[inline(always)]
     fn sub(self, other: Self) -> Self {
         Self {
             x: self.x - other.x,
@@ -105,6 +121,7 @@ impl Sub for Vec2 {
 impl Mul<f32> for Vec2 {
     type Output = Self;
 
+    #[inline(always)]
     fn mul(self, scalar: f32) -> Self {
         Self {
             x: self.x * scalar,
@@ -117,6 +134,7 @@ impl Mul<f32> for Vec2 {
 impl Mul for Vec2 {
     type Output = Self;
 
+    #[inline(always)]
     fn mul(self, other: Self) -> Self {
         Self {
             x: self.x * other.x,
@@ -128,6 +146,7 @@ impl Mul for Vec2 {
 impl Div<f32> for Vec2 {
     type Output = Self;
 
+    #[inline(always)]
     fn div(self, scalar: f32) -> Self {
         Self {
             x: self.x / scalar,
@@ -139,6 +158,7 @@ impl Div<f32> for Vec2 {
 impl Div for Vec2 {
     type Output = Self;
 
+    #[inline(always)]
     fn div(self, other: Self) -> Self {
         Self {
             x: self.x / other.x,
@@ -150,6 +170,7 @@ impl Div for Vec2 {
 impl Neg for Vec2 {
     type Output = Self;
 
+    #[inline(always)]
     fn neg(self) -> Self {
         Self {
             x: -self.x,
