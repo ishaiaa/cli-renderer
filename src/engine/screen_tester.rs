@@ -1,4 +1,4 @@
-use crate::engine::{Display, GameObject, InputState};
+use crate::engine::{DisplayInterface, GameObject, InputState};
 use crate::engine::Color;
 
 pub struct ScreenTester {
@@ -36,15 +36,13 @@ impl ScreenTester {
 }
 
 impl GameObject for ScreenTester {
-    fn update(&mut self, dt: f32, input_events: &InputState, display: &mut Display) {
+    fn update(&mut self, dt: f32, input_events: &InputState, display: &mut dyn DisplayInterface) {
         self.time += dt / 10.0;
-        for y in 0..display.height {
-            for x in 0..display.width {
-                let t1: f32 = (x as f32 + (y * 2) as f32) / display.width as f32;
-                let t2: f32 = (x as f32 + ((y * 2) + 1) as f32) / display.width as f32;
-                let c1 = ScreenTester::rgb_carousel(t1 + self.time);
-                let c2 = ScreenTester::rgb_carousel(t2 + self.time);
-                display.insert_raw_str_fg_bg("▄", x, y, c2, c1);
+        for y in 0..display.get_height() {
+            for x in 0..display.get_width() {
+                let t: f32 = (x as f32 + y as f32) / display.get_width() as f32;
+                let c = ScreenTester::rgb_carousel(t + self.time);
+                display.set_px(x, y, c);
                 // display.set_px_bg(x, y, color);
             }
         }

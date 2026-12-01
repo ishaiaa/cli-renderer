@@ -1,6 +1,6 @@
 use crate::{
     engine::{
-        Display, 
+        DisplayInterface, 
         GameObject, 
         Render3D, 
         render3d::{
@@ -46,7 +46,7 @@ impl Scene3D {
         }
     }
 
-    pub fn start(&mut self, _display: &mut Display) {
+    pub fn start(&mut self, _display: &mut dyn DisplayInterface) {
         self.camera.yaw = 220.0;
 
         // self.objects.push(
@@ -85,7 +85,7 @@ impl Scene3D {
         self.objects[0].scale = Vec3::new(3.0, 3.0, 3.0);
     }
 
-    pub fn update(&mut self, dt: f32, input_events: &super::InputState, display: &mut Display) {
+    pub fn update(&mut self, dt: f32, input_events: &super::InputState, display: &mut dyn DisplayInterface) {
         // move camera with arrow keys (yaw/pitch)
         if input_events.is_key_down(crossterm::event::KeyCode::Up) {
             self.camera.pitch += dt * 50.0;

@@ -1,6 +1,7 @@
 use std::collections::VecDeque;
 
-use crate::engine::display::Display;
+use crate::engine::TerminalDisplay;
+use crate::engine::DisplayInterface;
 
 use crate::engine::Color;
 
@@ -88,43 +89,41 @@ impl Debug {
         }
     }
 
-    pub fn render_logs_overlay(&mut self, display: &mut Display) {
-        display.set_area_bg(0, 0, display.width, display.height, Color::rgb(0, 0, 0));
-        display.set_area_fg(0, 0, display.width, display.height, Color::rgb(255, 255, 255));
-        display.set_area_char(0, 0, display.width, display.height, ' ');
+    // pub fn render_logs_overlay(&mut self, display: &mut dyn DisplayInterface) {
+    //     display.set_area_bg(0, 0, display.width, display.height, Color::rgb(0, 0, 0));
+    //     display.set_area_fg(0, 0, display.width, display.height, Color::rgb(255, 255, 255));
+    //     display.set_area_char(0, 0, display.width, display.height, ' ');
 
-        let mut visual_lines = Vec::new();
+    //     let mut visual_lines = Vec::new();
 
-        for log in &self.logs {
-            let wrapped = Debug::wrap_line(&log, display.width);
-            for line in wrapped {
-                visual_lines.push(line);
-            }
-        }
+    //     for log in &self.logs {
+    //         let wrapped = Debug::wrap_line(&log, display.width);
+    //         for line in wrapped {
+    //             visual_lines.push(line);
+    //         }
+    //     }
 
-        let height = display.height;
-        let total = visual_lines.len();
+    //     let height = display.height;
+    //     let total = visual_lines.len();
 
-        let end = total.saturating_sub(self.scroll_back);
-        let start = end.saturating_sub(height);
+    //     let end = total.saturating_sub(self.scroll_back);
+    //     let start = end.saturating_sub(height);
 
-        let visible = &visual_lines[start..end];
+    //     let visible = &visual_lines[start..end];
 
-        for (y, line) in visible.iter().enumerate() {
-            display.insert_raw_str_fg(&line.message, 0, y, Debug::log_color(line.log_type));
-        }
-    }
+    //     for (y, line) in visible.iter().enumerate() {
+    //         display.insert_raw_str_fg(&line.message, 0, y, Debug::log_color(line.log_type));
+    //     }
+    // }
 
-    pub fn draw_debug(&mut self, lines: &[&str], display: &mut Display) {
-        display.set_area_bg(0, display.height - 1, display.width, 1, Color::rgb(80, 80, 80));
+    pub fn draw_debug(&mut self, lines: &[&str], display: &mut dyn DisplayInterface) {
+        display.set_px_area(0, display.get_height() - 2, display.get_width(), 2, Color::rgb(80, 80, 80));
 
-        display.set_area_fg(0, display.height - 1, display.width, 1, Color::rgb(80, 80, 80));
-
-        let mut position: (usize, usize) = (0, display.height - 1);
+        let mut position: (usize, usize) = (0, display.get_height() - 2);
 
         for s in lines.iter() {
             position =
-                display.insert_raw_str_fg(&format!("{s} |"), position.0, position.1, Color::rgb(255, 255, 255));
+                display.insert_str(&format!("{s} |"), position.0, position.1, Some(Color::rgb(255, 255, 255)), None);
 
             position.0 += 1;
         }

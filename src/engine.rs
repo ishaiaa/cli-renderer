@@ -1,15 +1,16 @@
 pub mod debug;
-pub mod display;
+pub mod terminal_display;
 pub mod fps_smoother;
 pub mod input_state;
 pub mod screen_tester;
 pub mod render3d;
 pub mod scene3d;
 pub mod wrap3d;
+pub mod display_interface;
 mod color;
 
 pub use debug::Debug;
-pub use display::Display;
+pub use terminal_display::TerminalDisplay;
 pub use fps_smoother::FpsSmoother;
 pub use input_state::InputState;
 pub use screen_tester::ScreenTester;
@@ -17,6 +18,7 @@ pub use render3d::Render3D;
 pub use scene3d::Scene3D;
 pub use wrap3d::Wrap3D;
 pub use color::Color;
+pub use display_interface::DisplayInterface;
 
 use std::time::{Duration, Instant};
 
@@ -25,14 +27,14 @@ use crossterm::{
 };
 
 pub trait GameObject {
-    fn start(&mut self, display: &mut Display) {}
-    fn update(&mut self, dt: f32, input_events: &InputState, display: &mut Display) {}
+    fn start(&mut self, display: &mut dyn DisplayInterface) {}
+    fn update(&mut self, dt: f32, input_events: &InputState, display: &mut dyn DisplayInterface) {}
 }
 
 pub struct Engine {
     pub debug: Debug,
     objects: Vec<Box<dyn GameObject>>,
-    pub display: Display,
+    pub display: Box<dyn DisplayInterface>,
     highest_fps: f64,
 }
 
@@ -41,7 +43,7 @@ impl Engine {
         Self {
             debug: Debug::new(),
             objects: Vec::new(),
-            display: Display::new(),
+            display: Box::new(TerminalDisplay::new()),
             highest_fps: 0.0,
         }
     }
@@ -109,14 +111,14 @@ impl Engine {
                         &format!("{:5.0} HI-FPS", self.highest_fps),
                         &format!(
                             "Screen Size: ({},{})",
-                            self.display.width, self.display.height
+                            self.display.get_width(), self.display.get_height()
                         ),
                         &format!(
                             "Mouse Pos: ({},{})",
                             input.mouse_position.0, input.mouse_position.1
                         ),
                     ],
-                    &mut self.display,
+                    self.display.as_mut(),
                 );
             }
 
@@ -129,13 +131,13 @@ impl Engine {
 
     fn start(&mut self) {
         for obj in &mut self.objects {
-            obj.start(&mut self.display);
+            obj.start(self.display.as_mut());
         }
     }
 
     fn update(&mut self, dt: f32, input_events: &InputState) {
         for obj in &mut self.objects {
-            obj.update(dt, input_events, &mut self.display);
+            obj.update(dt, input_events, self.display.as_mut());
         }
     }
 }

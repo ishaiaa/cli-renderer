@@ -17,12 +17,12 @@ impl Wrap3D {
 }
 
 impl GameObject for Wrap3D {
-    fn start(&mut self, _display: &mut crate::engine::Display) {
+    fn start(&mut self, _display: &mut dyn crate::engine::DisplayInterface) {
         // Initialize the scene and renderer
         self.scene.start(_display);
     }
 
-    fn update(&mut self, dt: f32, input_events: &crate::engine::InputState, display: &mut crate::engine::Display) {
+    fn update(&mut self, dt: f32, input_events: &crate::engine::InputState, display: &mut dyn crate::engine::DisplayInterface) {
         if input_events.is_key_pressed(KeyCode::Char('1')) {
             let mut aa = self.renderer.sample_scale;
 

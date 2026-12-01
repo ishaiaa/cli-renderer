@@ -28,7 +28,7 @@ pub use shader::{FragmentShader, VertexShader};
 pub use vertex::Vertex;
 
 use crate::engine::Color;
-use crate::engine::Display;
+use crate::engine::DisplayInterface;
 use crate::engine::GameObject;
 use crate::engine::Scene3D;
 use crate::engine::render3d::shader::DirectionalLight;
@@ -651,15 +651,14 @@ impl Render3D {
         }
     }
 
-    pub fn render_scene(&mut self, scene: &Scene3D, display: &mut Display) {
-        let height = display.height * 2 * self.sample_scale;
-        let width = display.width * self.sample_scale;
+    pub fn render_scene(&mut self, scene: &Scene3D, display: &mut dyn DisplayInterface) {
+        let height = display.get_height() * self.sample_scale;
+        let width = display.get_width() * self.sample_scale;
 
         self.pixel_buffer = vec![Vec3::new(0.5451, 0.8431, 0.8941); width * height];
         self.depth_buffer = vec![f32::INFINITY; width * height];
 
-        display.set_area_bg(0, 0, display.width, display.height, Color::rgb(0, 0, 0));
-        display.set_area_fg(0, 0, display.width, display.height, Color::rgb(0, 0, 0));
+        display.set_px_area(0, 0, display.get_width(), display.get_height(), Color::rgb(0, 0, 0));
 
         for object in scene.objects.iter() {
             self.draw_object((width, height), object, &scene);
@@ -682,7 +681,7 @@ impl Render3D {
                     continue;
                 }
 
-                display.set_subpixel(
+                display.set_px(
                     x as usize,
                     y as usize,
                     Color::rgb(
